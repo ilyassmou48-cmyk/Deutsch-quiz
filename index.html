@@ -80,6 +80,7 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem,8vw,2.7re
 .trow{background:var(--glass); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
 .trow .main{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
 .trow .info{display:grid; gap:0; min-width:0; flex:1 1 220px}
+.newb{display:inline-block;font-family:var(--body,inherit);font-size:.7rem;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;background:#ff5a5f;color:#fff;vertical-align:middle;margin-inline-start:4px;white-space:nowrap}
 .trow .tt{font-family:var(--display); font-weight:600; font-size:1.08rem; line-height:1.3}
 .trow .ar{color:var(--soft); font-size:.92rem}
 .trow .meta{color:var(--soft); font-size:.82rem; font-variant-numeric:tabular-nums}
@@ -277,6 +278,9 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
+  var NEWID = '2026-12-12', NEWT = ['g-lokal'], newSeen = store.get('dq-newseen', ''), newT = store.get('dq-newt', {});
+  function isNewT(id) { return NEWT.indexOf(id) >= 0 && !newT[id]; }
+  function seeT(id) { if (newT[id]) return; newT[id] = 1; store.set('dq-newt', newT); }
   var settings = store.get('dq-set', { count: 50, shuffle: true, timer: true });
   if (settings.timer === undefined) settings.timer = true;
   if (settings.dhikr === undefined) settings.dhikr = true;
@@ -409,7 +413,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     var done = Object.keys(ach).length;
     app.innerHTML =
       '<header class="top"><span class="kicker">Deutsch</span><h1>Das große <span class="swipe">Quiz</span></h1><p class="sub">اختار المستوى باش تبدا' + (cloud ? ' · ☁️ التقدم ديالك محفوظ' : '') + '</p></header>' +
-      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">🕒 آخر تحديث: 12 دجنبر 2026 (دمجنا أجزاء المفردات فموضوع وحد، صحّحنا تعابير Ausdrücke، والبحث كيصبغ الكلمة بالأصفر، وتصحيحات صغيرة فجمل Restaurant وGesundheit)</div></div>' +
+      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 12 دجنبر 2026 (زدنا درس Lokale Präpositionen، دمجنا أجزاء المفردات فموضوع وحد، صحّحنا تعابير Ausdrücke، والبحث كيصبغ الكلمة بالأصفر، وتصحيحات صغيرة فجمل Restaurant وGesundheit)</div></div>' +
       '<button class="lvl" type="button" data-act="a1"><span class="lv-h"><span class="lv-t">A1</span><span class="lv-s">المستوى الأول</span></span>' +
       '<span class="de lv-p">Grammatik · Lektionen · Vokabular</span>' +
       '<span class="sub">' + DB.questions.length + ' سؤال · ' + tps.length + ' موضوع</span>' +
@@ -464,7 +468,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
       '<span class="n">' + tps.length + ' مواضيع · ' + n + ' سؤال</span></div><ul class="tlist" style="margin-top:12px">' +
       tps.map(function (t) {
         var mq = tm ? matchQs(tm, t.id).length : 0;
-        return '<li class="trow"><div class="main"><div class="info"><span class="tt">' + esc(t.title) + '</span><span class="ar">' + esc(t.ar) + '</span>' +
+        return '<li class="trow"><div class="main"><div class="info"><span class="tt">' + esc(t.title) + (isNewT(t.id) ? ' <span class="newb">🆕 جديد</span>' : '') + '</span><span class="ar">' + esc(t.ar) + '</span>' +
           '<span class="meta">' + t.c + ' سؤال ' + starsHTML(t.id) + (best[t.id] != null ? ' · ' + best[t.id] + '%' : '') + (tm && mq ? ' · <b>' + mq + ' مطابق</b>' : '') + '</span></div><div class="act">' +
           '<button class="btn ghost sm" type="button" data-act="notes" data-id="' + t.id + '" aria-expanded="' + !!(openNotes[t.id] || st) + '">الدرس</button>' +
           '<button class="btn sm" type="button" data-act="topic" data-id="' + t.id + '">ابدا</button></div></div>' +
@@ -509,14 +513,14 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
   app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b || !DB) return;
     var a = b.dataset.act, y;
-    if (a === 'a1' || a === 'home') home();
+    if (a === 'a1' || a === 'home') { newSeen = NEWID; store.set('dq-newseen', NEWID); home(); }
     else if (a === 'levels') levels();
     else if (a === 'count') { settings.count = b.dataset.n === 'all' ? 'all' : +b.dataset.n; saveAll(); y = window.pageYOffset; home(); window.scrollTo(0, y); }
     else if (a === 'fold') { curSec = curSec === b.dataset.sec ? null : b.dataset.sec; $('#tl').innerHTML = listHTML(); var fb = $('#tl').querySelector('.fold[data-sec="' + b.dataset.sec + '"]'); if (fb && curSec) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-    else if (a === 'notes') { openNotes[b.dataset.id] = !openNotes[b.dataset.id]; y = window.pageYOffset; $('#tl').innerHTML = listHTML(); window.scrollTo(0, y); }
+    else if (a === 'notes') { seeT(b.dataset.id); openNotes[b.dataset.id] = !openNotes[b.dataset.id]; y = window.pageYOffset; $('#tl').innerHTML = listHTML(); window.scrollTo(0, y); }
     else if (a === 'all') start(DB.questions, 'all');
     else if (a === 'sec') start(DB.questions.filter(function (q) { return TP[q.tp].sec === b.dataset.sec; }), b.dataset.sec);
-    else if (a === 'topic') start(DB.questions.filter(function (q) { return q.tp === b.dataset.id; }), b.dataset.id);
+    else if (a === 'topic') { seeT(b.dataset.id); start(DB.questions.filter(function (q) { return q.tp === b.dataset.id; }), b.dataset.id); }
     else if (a === 'searchgo') start(matchQs(sn(term.trim())), 'search');
     else if (a === 'bank') startBank();
     else if (a === 'exam') start(DB.questions, 'exam', { exam: true });
