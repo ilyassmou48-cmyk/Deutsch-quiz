@@ -272,7 +272,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
   'use strict';
   var app = document.getElementById('app');
   var DB = null, S = null, openNotes = {}, term = '', view = 'levels';
-  var OKS = ['مزيان!', 'برافو!', 'صحيت!', 'هاكاك!', 'زوين!', 'ممتاز!'];
+  var OKS = ['مزيان!', 'برافو!', 'صحيت!', 'عندك صحيح أولد عمي!', 'زوين!', 'ممتاز!'];
   var SECC = { Grammatik: 'g', Lektionen: 'l', Vokabular: 'v' };
   var LATIN = /[A-Za-zÄÖÜäöüß]{2,}/;
 
@@ -632,7 +632,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     if (S.exam) { fb.className = 'fb'; fb.innerHTML = '<strong>تسجّل الجواب ✓</strong>'; }
     else {
       fb.className = 'fb ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = '<strong>' + (ok ? OKS[Math.floor(Math.random() * OKS.length)] : 'غلط، ماشي مشكل') + '</strong>' +
+      fb.innerHTML = '<strong>' + (ok ? OKS[Math.floor(Math.random() * OKS.length)] : 'راك غالط أ ولد عمي') + '</strong>' +
         (ok ? '' : '<p>الجواب الصحيح: <bdi class="ans" dir="auto">' + esc(ans) + '</bdi></p>') + '<p>' + fmt(q.y) + '</p>' + sp;
     }
     var last = S.i === S.qs.length - 1;
