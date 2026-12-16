@@ -640,7 +640,17 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     $('#nav').innerHTML = '<div class="row"><button class="btn" id="next" type="button">' + (last ? 'شوف النتيجة' : 'السؤال الجاي') + '</button></div>';
     var nx = $('#next'); nx.addEventListener('click', function () { S.i++; show(); window.scrollTo(0, 0); });
     scoreHTML(); checkAch();
-    nx.focus({ preventScroll: true }); nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    nx.focus({ preventScroll: true });
+    (function () {
+      function go() {
+        try {
+          var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight, r = nx.getBoundingClientRect();
+          var need = r.bottom - (vh - 110);
+          if (need > 4) window.scrollBy({ top: need, left: 0, behavior: 'smooth' });
+        } catch (e) { try { nx.scrollIntoView(false); } catch (e2) {} }
+      }
+      setTimeout(go, 120); setTimeout(go, 600);
+    })();
   }
 
   function achScreen() {
