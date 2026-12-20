@@ -1,0 +1,8 @@
+Gruppe 1 e→o: sprechen gesprochen | treffen getroffen | nehmen genommen | empfehlen empfohlen | helfen geholfen
+Gruppe 2 ei→ie: schreiben geschrieben
+Gruppe 3 i→u: trinken getrunken | finden gefunden
+Gruppe 4 i→o: beginnen begonnen | singen gesungen | gewinnen gewonnen
+Gruppe 5 e→a: verstehen verstanden
+Gruppe 6 e→e (keine Änderung): sehen gesehen | geben gegeben | lesen gelesen | essen gegessen | vergessen vergessen
+Gruppe 7 Weitere: werfen geworfen | schneiden geschnitten | schließen geschlossen | ziehen gezogen | riechen gerochen | gießen gegossen | genießen genossen | bitten gebeten | entscheiden entschieden | backen gebacken | schlafen geschlafen (schwimmen + springen removed for now)
+(local only, NOT applied yet; waiting for rule + diagram)

@@ -1,0 +1,63 @@
+// Arabic/Darija translation shown under German sentences (Grammatik: conjugation questions). key = sentence text.
+var T = {};
+function t(de, ar, verb) { T[de] = 'الترجمة: ' + ar + (verb ? '\n' + verb : ''); }
+// Trennbare Verben – fill
+t('Ich stehe jeden Morgen um 6 Uhr ___.', 'كنوض كل صباح على الساعة 6.', '{{aufstehen}} = يوض (من النعاس)');
+t('Wir kaufen am Samstag im Supermarkt ___.', 'كنتسوقو نهار السبت فالسوبرماركي.', '{{einkaufen}} = يتسوق');
+t('Der Zug kommt um 19:30 ___.', 'القطار كيوصل على 19:30.', '{{ankommen}} = يوصل');
+t('Ich steige in Fès ___.', 'كنبدل (القطار) فـ فاس.', '{{umsteigen}} = يبدل (القطار/الطوبيس)');
+t('Sie steigt in Casablanca ___.', 'هي كتهبط فالدار البيضاء.', '{{aussteigen}} = يهبط (من القطار/الطوبيس)');
+t('Er sieht abends oft ___.', 'هو كيتفرج فالتلفازة بزاف فالعشية.', '{{fernsehen}} = يتفرج فالتلفازة');
+t('Ich rufe dich morgen ___.', 'غادي نتصل بيك غدا.', '{{anrufen}} = يتصل (بالتيليفون)');
+t('Der Film fängt um 8 Uhr ___.', 'الفيلم كيبدا على 8.', '{{anfangen}} = يبدا');
+t('Kommst du heute Abend ___?', 'واش غادي تجي معانا هاد العشية؟', '{{mitkommen}} = يجي مع (شي حد)');
+t('Ich hole dich um 5 Uhr vom Bahnhof ___.', 'غادي نجيبك من المحطة على 5.', '{{abholen}} = يجيب (شي حد من بلاصة)');
+t('Der Bus fährt um 9 Uhr ___.', 'الطوبيس كيمشي على 9.', '{{abfahren}} = يمشي / ينطلق');
+t('Ich räume mein Zimmer ___.', 'كنرتب البيت (الغرفة) ديالي.', '{{aufräumen}} = يرتب');
+// untrennbar – fill
+t('Ich ___ die Frage nicht.', 'ما فهمتش السؤال.', '{{verstehen}} = يفهم');
+t('Du ___ immer deinen Schlüssel.', 'كتنسى ديما المفتاح ديالك.', '{{vergessen}} = ينسى');
+t('Der Kellner ___ das Tagesmenü.', 'النادل كينصح بـ menu ديال النهار.', '{{empfehlen}} = ينصح / يقترح');
+t('Unsere Mannschaft ___ das Spiel.', 'الفريق ديالنا كيربح المباراة.', '{{gewinnen}} = يربح');
+t('Ich ___ morgen ein Paket.', 'غدا غادي يوصلني باكي.', '{{bekommen}} = يتوصل ب / ياخذ');
+t('Die Lehrerin ___ die Grammatik.', 'الأستاذة كتشرح القواعد.', '{{erklären}} = يشرح');
+t('Der Krieg ___ viele Städte.', 'الحرب كتدمر بزاف د المدن.', '{{zerstören}} = يدمر');
+t('Der Kurs ___ um 9 Uhr.', 'الكورس كيبدا على 9.', '{{beginnen}} = يبدا');
+// ord
+t('Ich stehe um 7 Uhr auf.', 'كنوض على 7.', '{{aufstehen}} = يوض');
+t('Er kauft im Supermarkt ein.', 'هو كيتسوق فالسوبرماركي.', '{{einkaufen}} = يتسوق');
+t('Der Zug kommt um 19:30 an.', 'القطار كيوصل على 19:30.', '{{ankommen}} = يوصل');
+t('Wir bereiten uns auf die Prüfung vor.', 'كنوجدو راسنا للامتحان.', '{{sich vorbereiten}} = يوجد راسو');
+t('Der Kellner bedient die Gäste.', 'النادل كيخدم الضيوف (الزبناء).', '{{bedienen}} = يخدم (الزبون)');
+t('Die Lehrerin erklärt die Grammatik.', 'الأستاذة كتشرح القواعد.', '{{erklären}} = يشرح');
+t('Ich steige in Fès um.', 'كنبدل (القطار) فـ فاس.', '{{umsteigen}} = يبدل');
+t('Sie ruft mich heute an.', 'هي غادي تتصل بيا اليوم.', '{{anrufen}} = يتصل');
+// Präsens – fill
+t('Ich ___ Moumen Ilyass.', 'سميتي مومن إلياس.', '{{heißen}} = تسميتو');
+t('Wie ___ Sie?', 'شنو سميتك؟ (باحترام)', '{{heißen}} = تسميتو');
+t('Wie ___ du?', 'شنو سميتك؟', '{{heißen}} = تسميتو');
+t('Ich ___ aus Marokko.', 'أنا من المغرب.', '{{kommen}} = يجي من');
+t('Woher ___ du?', 'منين نتا؟', '{{kommen}} = يجي من');
+t('Woher ___ Sie?', 'منين حضرتك؟', '{{kommen}} = يجي من');
+t('Ich ___ in Oujda.', 'كنسكن فوجدة.', '{{wohnen}} = يسكن');
+t('Wo ___ du?', 'فين كتسكن؟', '{{wohnen}} = يسكن');
+t('Wo ___ Sie?', 'فين كتسكن؟ (باحترام)', '{{wohnen}} = يسكن');
+t('Ich ___ Deutsch.', 'كنتعلم الألمانية.', '{{lernen}} = يتعلم');
+t('Warum ___ Sie Deutsch?', 'علاش كتتعلم الألمانية؟ (باحترام)', '{{lernen}} = يتعلم');
+t('Er ___ Deutsch.', 'هو كيتعلم الألمانية.', '{{lernen}} = يتعلم');
+t('Ich ___ 21 Jahre alt.', 'عندي 21 عام.', '{{sein}} = يكون');
+t('Wie alt ___ du?', 'شحال عندك د العمر؟', '{{sein}} = يكون');
+t('Wie alt ___ Sie?', 'شحال عندك د العمر؟ (باحترام)', '{{sein}} = يكون');
+t('Ich ___ Arabisch und Englisch.', 'كنهضر العربية والإنجليزية.', '{{sprechen}} = يهضر');
+t('Du ___ gut Deutsch.', 'كتهضر الألمانية مزيان.', '{{sprechen}} = يهضر');
+t('Ich ___ nicht.', 'ما كنخدمش.', '{{arbeiten}} = يخدم');
+t('Du ___ viel.', 'كتخدم بزاف.', '{{arbeiten}} = يخدم');
+t('Er ___ im Hotel.', 'هو كيخدم فالأوتيل.', '{{arbeiten}} = يخدم');
+t('Was ___ Sie?', 'شنو كتدير؟ (شنو خدمتك؟)', '{{machen}} = يدير');
+// Präsens – ord
+t('Ich komme aus Marokko.', 'أنا من المغرب.', '{{kommen}} = يجي من');
+t('Wo wohnen Sie?', 'فين كتسكن؟ (باحترام)', '{{wohnen}} = يسكن');
+t('Woher kommst du?', 'منين نتا؟', '{{kommen}} = يجي من');
+t('Ich wohne in Oujda.', 'كنسكن فوجدة.', '{{wohnen}} = يسكن');
+t('Ich lerne Deutsch.', 'كنتعلم الألمانية.', '{{lernen}} = يتعلم');
+module.exports = T;

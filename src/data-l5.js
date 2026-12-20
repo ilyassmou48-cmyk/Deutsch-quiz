@@ -1,0 +1,143 @@
+// Lektionen batch 5 (notebook 30/11, 2/12, 3/11): Begrüßung/Abschied, Termin vereinbaren, Der Brief
+function mc(q, c, w, y) { return { t: 'mcq', q: q, o: [c].concat(w), y: y }; }
+function fl(q, a, y, h) { var o = { t: 'fill', q: q, a: Array.isArray(a) ? a : [a], y: y }; if (h) o.h = h; return o; }
+function tf(q, a, y) { return { t: 'tf', q: q, a: a, y: y }; }
+function od(w, y) { return { t: 'ord', w: w, y: y }; }
+function mt(p, y) { return { t: 'match', p: p, y: y || 'ربط الكلمات بمعانيها.' }; }
+function R(rows) { return '<table class="mini">' + rows.map(function (r) { return r.length === 1 ? '<tr><td class="hd" colspan="2">' + r[0] + '</td></tr>' : '<tr><td class="de" dir="ltr">' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'; }
+var L = 'Lektionen';
+
+// ============ Die Begrüßung / Der Abschied ============
+var gruss = [
+  mc('شنو معنى {{Guten Abend}}؟', 'مساء الخير', ['صباح الخير', 'ليلة سعيدة (تصبح على خير)', 'بالسلامة'], '{{Guten Abend}} = مساء الخير.'),
+  mc('شنو معنى {{Gute Nacht}}؟', 'ليلة سعيدة (تصبح على خير)', ['مساء الخير', 'مرحبا', 'نهار سعيد'], '{{Gute Nacht}} كنقولوها قبل ما ننعسو.'),
+  mc('شنو معنى {{Tschüss}}؟', 'بالسلامة (وداع غير رسمي)', ['مرحبا', 'مساء الخير', 'عفاك'], '{{Tschüss}} = الوداع بين الصحاب.'),
+  mc('شنو معنى {{Auf Wiedersehen}}؟', 'إلى اللقاء', ['مرحبا', 'ليلة سعيدة (تصبح على خير)', 'شكرا'], '{{Auf Wiedersehen}} = إلى اللقاء (وجها لوجه).'),
+  mc('شنو معنى {{Hallo}}؟', 'مرحبا', ['إلى اللقاء', 'ليلة سعيدة (تصبح على خير)', 'عفاك'], '{{Hallo}} = مرحبا.'),
+  mc('شمن تحية كنقولوها بين الصحاب (غير رسمية)؟', 'Salut', ['Sehr geehrte Damen und Herren', 'Mit freundlichen Grüßen', 'Auf Wiedersehen'], '{{Salut}} بين الصحاب، كتقال فالتحية والوداع.'),
+  mc('منين كتجي التحية {{Moin}}؟', 'من الشمال ديال ألمانيا (بحال Hamburg)', ['من جنوب ألمانيا', 'من المغرب', 'من إسبانيا'], '{{Moin}} كتقال فالشمال، بحال {{Hamburg}}.'),
+  mc('شمن عبارة كنقولو فالتيليفون ملي كنسالي المكالمة؟', 'Auf Wiederhören', ['Auf Wiedersehen', 'Guten Tag', 'Hallo'], '{{Wiederhören}} (السمع) ← فالتيليفون.'),
+  mc('شمن عبارة كنقولو وجها لوجه (face to face) ملي كنفارقو؟', 'Auf Wiedersehen', ['Auf Wiederhören', 'Guten Abend', 'Hallo'], '{{Wiedersehen}} (الرؤية) ← وجها لوجه.'),
+  mc('شنو معنى {{Bis bald}}؟', 'à bientôt (نشوفك قريب)', ['ليلة سعيدة (تصبح على خير)', 'مرحبا', 'شكرا'], '{{Bis bald}} = à bientôt.'),
+  mc('شنو معنى {{Bis später}}؟', 'نتلاقاو من بعد', ['مساء الخير', 'نشوفك العام الجاي', 'ليلة سعيدة (تصبح على خير)'], '{{Bis später}} = حتى وقت لاحق (نتلاقاو من بعد).'),
+  mc('شنو معنى {{Bis dahin wünsche ich dir viel Glück.}}', 'حتى ذلك الحين كنتمنى ليك بالتوفيق', ['كنتمنى ليك نهار سعيد', 'شكرا بزاف', 'نشوفك غدا'], '{{viel Glück}} = بالتوفيق.'),
+  mc('أي تحية كنقولها فالنهار مع كل الناس؟', 'Guten Tag', ['Gute Nacht', 'Tschüss', 'Auf Wiederhören'], '{{Guten Tag}} = نهار سعيد / مرحبا.'),
+  tf('{{Hallo}} و {{Guten Tag}} تحيات (Begrüßung).', true, 'الاثنين كيتقالو فالبداية.'),
+  tf('{{Tschüss}} تحية (Begrüßung).', false, '{{Tschüss}} = وداع (Abschied).'),
+  tf('{{Salut}} كتقال فالتحية وفالوداع بين الصحاب.', true, '{{Salut}} كاينة فاللائحتين.'),
+  tf('{{Auf Wiederhören}} كتقال فالتيليفون.', true, 'فالمكالمة ← {{Auf Wiederhören}}.'),
+  tf('{{Auf Wiedersehen}} كتقال غير فالتيليفون.', false, '{{Auf Wiedersehen}} وجها لوجه. فالتيليفون ← {{Auf Wiederhören}}.'),
+  tf('{{Moin}} كتقال فـ Hamburg.', true, '{{Moin}} من الشمال.'),
+  tf('{{Gute Nacht}} كنقولوها فالصباح.', false, '{{Gute Nacht}} قبل النعاس.'),
+  fl('Guten ___! (نهار)', 'Tag', '{{Guten Tag}}.', 'Tag'),
+  fl('Guten ___! (مساء)', 'Abend', '{{Guten Abend}}.', 'Abend'),
+  fl('Gute ___! (قبل ما ننعسو)', 'Nacht', '{{Gute Nacht}}.', 'Nacht'),
+  fl('Auf ___! (وجها لوجه)', 'Wiedersehen', '{{Auf Wiedersehen}}.', 'Wieder...'),
+  fl('Auf ___! (فالتيليفون)', 'Wiederhören', '{{Auf Wiederhören}}.', 'Wieder...'),
+  fl('Bis ___! (à bientôt)', 'bald', '{{Bis bald}}.', 'bald'),
+  fl('Bis ___! (نتلاقاو من بعد)', 'später', '{{Bis später}}.', 'später'),
+  fl('Bis dahin wünsche ich dir viel ___.', 'Glück', '{{viel Glück}} = بالتوفيق.', 'Glück'),
+  mt([['Hallo', 'مرحبا'], ['Guten Abend', 'مساء الخير'], ['Gute Nacht', 'ليلة سعيدة (تصبح على خير)'], ['Tschüss', 'بالسلامة'], ['Auf Wiedersehen', 'إلى اللقاء']], 'تحيات ووداع.'),
+  mt([['Bis bald', 'à bientôt'], ['Bis später', 'نتلاقاو من بعد'], ['Auf Wiederhören', 'فالتيليفون'], ['Auf Wiedersehen', 'وجها لوجه']], 'عبارات الوداع (Der Abschied).'),
+  od(['Bis', 'dahin', 'wünsche', 'ich', 'dir', 'viel', 'Glück.'], 'الفعل Position 2: {{Bis dahin}} = Position 1.'),
+  od(['Guten', 'Abend,', 'Frau', 'Müller!'], 'تحية مهذبة.'),
+  od(['Gute', 'Nacht', 'und', 'bis', 'morgen!'], 'وداع قبل النعاس.')
+];
+
+// ============ Einen Termin vereinbaren / ausmachen ============
+var termin = [
+  mc('شنو معنى {{Sag mal}}؟', 'قول ليا (باش نبدا سؤال)', ['شكرا', 'عفاك', 'مرحبا'], '{{Sag mal, ...}} كنبداو بيها السؤال بين الصحاب.'),
+  mc('شنو معنى {{Hast du heute was vor?}}', 'واش عندك شي برنامج اليوم؟', ['فين كتسكن؟', 'شحال عندك فالعمر؟', 'شنو سميتك؟'], '{{etwas vorhaben}} = عندو برنامج.'),
+  mc('شمن جملة كنسولو بيها واش الشخص عندو الوقت؟', 'Sag mal, hast du heute Zeit?', ['Sag mal, wo wohnst du heute?', 'Sag mal, wie heißt du heute?', 'Sag mal, woher kommst du heute?'], '{{Zeit haben}} = عندو الوقت.'),
+  mc('شمن جواب كيعني قبول (إيجابي)؟', 'Das ist eine gute Idee.', ['Ich habe leider keine Zeit.', 'Die Idee gefällt mir nicht.', 'Das ist keine gute Idee.'], 'جواب إيجابي.'),
+  mc('شمن جواب كيعني رفض (سلبي)؟', 'Ich kann leider nicht.', ['Ja, natürlich.', 'In Ordnung.', 'Die Idee gefällt mir.'], 'جواب سلبي.'),
+  mc('شنو معنى {{Die Idee gefällt mir.}}', 'الفكرة عاجباني', ['الفكرة ما عاجباتنيش', 'عندي فكرة', 'ما فهمتش'], '{{gefallen}} = عجب.'),
+  mc('شنو معنى {{Selbstverständlich}}؟', 'طبعا (بحال natürlich)', ['للأسف', 'ما كنعرفش', 'ما عنديش الوقت'], '{{Selbstverständlich}} = {{Natürlich}}.'),
+  mc('شنو معنى {{In Ordnung}}؟', 'موافق / مزيان', ['للأسف', 'ممنوع', 'ما كنعرفش'], '{{Ist das für dich in Ordnung?}} = واش هادشي مناسب ليك؟'),
+  mc('شنو معنى {{leider}}؟', 'للأسف', ['طبعا', 'دايما', 'غدا'], '{{Ich kann leider nicht.}}'),
+  mc('شنو معنى {{Ich weiß nicht.}}', 'ما كنعرفش', ['ما عنديش الوقت', 'موافق', 'طبعا'], '{{wissen}} = عرف.'),
+  mc('شنو معنى {{Ich muss fragen.}}', 'خاصني نسول', ['خاصني نخدم', 'ما بغيتش', 'ما عنديش الفلوس'], '{{müssen}} = خاصو.'),
+  mc('كيفاش كنقولو "ما عنديش الوقت"؟', 'Ich habe keine Zeit.', ['Ich habe kein Zeit.', 'Ich habe nicht Zeit.', 'Ich bin keine Zeit.'], '{{die Zeit}} مؤنث ← {{keine Zeit}}.'),
+  mc('كيفاش كنقولو "ما عنديش الفلوس"؟', 'Ich habe kein Geld.', ['Ich habe keine Geld.', 'Ich habe nicht Geld.', 'Ich bin kein Geld.'], '{{das Geld}} محايد ← {{kein Geld}}.'),
+  mc('كيفاش كنقولو "ما بغيتش / ما عنديش الرغبة"؟', 'Ich habe keine Lust.', ['Ich habe kein Lust.', 'Ich habe nicht Lust.', 'Ich bin keine Lust.'], '{{die Lust}} مؤنث ← {{keine Lust}}.'),
+  mc('شمن جملة كتعتذر بيها على أنك عندك خدمة؟', 'Ich kann leider nicht. Da muss ich arbeiten.', ['Ja, natürlich. Da muss ich arbeiten.', 'Das ist eine gute Idee.', 'Ich habe Zeit.'], '{{Da muss ich arbeiten}} = عندي الخدمة.'),
+  mc('Sag mal, hast du heute Zeit? — شمن جواب إيجابي؟', 'Ja, natürlich.', ['Ich kann leider nicht.', 'Ich habe keine Lust.', 'Ich weiß nicht.'], 'قبول.'),
+  tf('{{Ja, natürlich.}} جواب إيجابي.', true, 'طبعا = قبول.'),
+  tf('{{Das ist keine gute Idee.}} جواب إيجابي.', false, '{{keine gute Idee}} = رفض.'),
+  tf('{{Selbstverständlich}} و {{Natürlich}} نفس المعنى.', true, 'الاثنين = طبعا.'),
+  tf('{{Da darf ich nicht.}} = ما مسموحش ليا.', true, '{{dürfen}} = مسموح.'),
+  tf('{{Ich habe leider kein Zeit.}} جملة صحيحة.', false, 'الصحيح: {{keine Zeit}} ({{die Zeit}} مؤنث).'),
+  fl('Ich kann leider ___. (ما نقدرش)', 'nicht', '{{Ich kann leider nicht.}}', 'nicht'),
+  fl('Da ___ ich arbeiten. (خاصني)', 'muss', '{{müssen}}: ich muss.', 'müssen'),
+  fl('Da ___ ich nicht. (ما مسموحش ليا)', 'darf', '{{dürfen}}: ich darf.', 'dürfen'),
+  fl('Ich habe leider ___ Zeit.', 'keine', '{{die Zeit}} ← {{keine}}.', 'kein / keine'),
+  fl('Ich habe leider ___ Geld.', 'kein', '{{das Geld}} ← {{kein}}.', 'kein / keine'),
+  fl('Ich habe leider ___ Lust.', 'keine', '{{die Lust}} ← {{keine}}.', 'kein / keine'),
+  fl('Das ist ___ gute Idee. (إيجابي)', 'eine', '{{die Idee}} مؤنث ← {{eine}}.', 'ein / eine'),
+  fl('Das ist ___ gute Idee. (سلبي)', 'keine', '{{die Idee}} مؤنث ← {{keine}}.', 'kein / keine'),
+  fl('Die Idee gefällt mir ___. (ما عجباتنيش)', 'nicht', '{{gefällt mir nicht}}.', 'nicht'),
+  fl('Die Idee ___ mir. (عاجباني)', 'gefällt', '{{Die Idee gefällt mir.}}', 'gefallen'),
+  fl('Ist das für dich in ___?', 'Ordnung', '{{in Ordnung}} = موافق.', 'Ordnung'),
+  fl('Sag ___, hast du heute Zeit?', 'mal', '{{Sag mal}}.', 'mal'),
+  fl('Hast du heute was ___? (برنامج)', 'vor', '{{etwas vorhaben}}.', 'vor'),
+  mt([['Ja, natürlich.', 'طبعا'], ['In Ordnung.', 'موافق'], ['Ich weiß nicht.', 'ما كنعرفش'], ['Ich muss fragen.', 'خاصني نسول'], ['leider', 'للأسف']], 'عبارات تحديد موعد.'),
+  mt([['keine Lust', 'ما بغيتش'], ['keine Zeit', 'ما عنديش الوقت'], ['kein Geld', 'ما عنديش الفلوس'], ['In Ordnung', 'موافق']], 'أسباب الرفض.'),
+  od(['Sag', 'mal,', 'hast', 'du', 'heute', 'Zeit?'], '{{hast}} Position 2 بعد {{Sag mal}}.'),
+  od(['Ich', 'kann', 'leider', 'nicht.'], 'الفعل ثاني.'),
+  od(['Das', 'ist', 'eine', 'gute', 'Idee.'], 'الفعل ثاني.'),
+  od(['Die', 'Idee', 'gefällt', 'mir', 'nicht.'], 'الفعل ثاني.'),
+  od(['Da', 'muss', 'ich', 'arbeiten.'], '{{muss}} Position 2 + {{arbeiten}} فالآخر.'),
+  od(['Ich', 'habe', 'leider', 'keine', 'Zeit.'], 'الفعل ثاني.'),
+  od(['Ist', 'das', 'für', 'dich', 'in', 'Ordnung?'], 'سؤال Ja / Nein: الفعل أول.')
+];
+
+// ============ Der Brief ============
+var brief = [
+  mc('شمن Anrede كنستعملو مع Herr Müller (رسمي)؟', 'Sehr geehrter Herr Müller,', ['Sehr geehrte Herr Müller,', 'Lieber Müller,', 'Hallo Herr Müller!'], '{{Herr}} مذكر ← {{geehrter}}.'),
+  mc('شمن Anrede كنستعملو مع Frau Müller (رسمي)؟', 'Sehr geehrte Frau Müller,', ['Sehr geehrter Frau Müller,', 'Sehr Frau Müller,', 'Lieb Frau Müller,'], '{{Frau}} مؤنث ← {{geehrte}}.'),
+  mc('شمن Anrede كنستعملو ملي ما كنعرفوش السي ولا السيدة (رسمي)؟', 'Sehr geehrte Damen und Herren,', ['Sehr geehrter Damen und Herren,', 'Sehr geehrt Damen und Herren,', 'Lieber Damen und Herren,'], '{{Damen und Herren}} (جمع) ← {{geehrte}}.'),
+  mc('شمن Anrede كنستعملو مع صديق اسمو Ahmed؟', 'Lieber Ahmed,', ['Liebe Ahmed,', 'Sehr geehrter Ahmed,', 'Lieb Ahmed,'], 'ولد ← {{Lieber}}.'),
+  mc('شمن Anrede كنستعملو مع صديقة اسمها Touria؟', 'Liebe Touria,', ['Lieber Touria,', 'Sehr geehrte Touria,', 'Lieb Touria,'], 'بنت ← {{Liebe}}.'),
+  mc('شمن Anrede كنستعملو مع بزاف د الصحاب؟', 'Liebe Freunde,', ['Lieber Freunde,', 'Liebes Freunde,', 'Sehr geehrte Freunde,'], 'الجمع ← {{Liebe}}.'),
+  mc('شمن Schluss كنستعملو فالرسالة الرسمية؟', 'Mit freundlichen Grüßen', ['Liebe Grüße', 'Herzliche Grüße', 'Dein Thomas'], 'رسمي ← {{Mit freundlichen Grüßen}} (مع أطيب التحيات).'),
+  mc('شمن Schluss كنستعملو مع العائلة والصحاب؟', 'Herzliche Grüße', ['Mit freundlichen Grüßen', 'Sehr geehrte Damen und Herren', 'Der Brief'], 'خاص ← {{Herzliche Grüße}} = {{Liebe Grüße}}.'),
+  mc('شمن رسالة هي Brief offiziell؟', 'رسالة لـ Chef، Arzt، Ämter', ['رسالة للعائلة', 'رسالة للصحاب', 'رسالة لصديق'], '{{offiziell}} = رسمي (الإدارات العمومية...).'),
+  mc('شمن رسالة هي Brief privat؟', 'رسالة للعائلة والصحاب (Familie، Freunde)', ['رسالة لـ Chef', 'رسالة لـ Arzt', 'رسالة لـ Ämter'], '{{privat}} = خاص.'),
+  mc('شنو معنى {{Die Anrede}}؟', 'التحية الافتتاحية', ['التوقيع', 'الخاتمة', 'النص الأساسي'], '{{Die Anrede}} ← فبداية الرسالة.'),
+  mc('شنو معنى {{Der Schluss}}؟', 'الخاتمة', ['التحية الافتتاحية', 'التوقيع', 'التاريخ'], '{{Der Schluss}} ← فآخر الرسالة.'),
+  mc('شنو معنى {{Die Unterschrift}}؟', 'التوقيع', ['الخاتمة', 'التحية الافتتاحية', 'النص الأساسي'], '{{Die Unterschrift}} = الاسم الموقع.'),
+  mc('شنو معنى {{Der Haupttext}}؟', 'النص الأساسي', ['التوقيع', 'الخاتمة', 'التحية الافتتاحية'], '{{Der Haupttext}} = محتوى الرسالة.'),
+  mc('شحال من جزء كاين فالرسالة (Ort-Datum، Anrede، Haupttext، Schluss، Unterschrift)؟', '5', ['3', '4', '7'], 'جوج خطوات د الترتيب = 5.'),
+  mc('شنو الـ Artikel ديال {{Ort}} و {{Datum}}؟', 'der Ort · das Datum', ['die Ort · das Datum', 'das Ort · der Datum', 'der Ort · die Datum'], '{{der Ort}} (المكان) · {{das Datum}} (التاريخ).'),
+  mc('شنو كنكتبو من بعد Anrede فالرسالة الرسمية (Komma obligatorisch)؟', 'virgule (Komma) إجباري', ['علامة تعجب', 'نقطة', 'والو'], '{{Sehr geehrter Herr Müller,}} ← خاص الـ Komma.'),
+  tf('{{Ort}} و {{Datum}} كيتكتبو فبداية الرسالة.', true, 'الترتيب: {{Ort - Datum}} ← {{Anrede}} ← ...'),
+  tf('{{Mit freundlichen Grüßen}} كنستعملوها مع الصحاب.', false, 'هادي رسمية. مع الصحاب ← {{Herzliche Grüße}}.'),
+  tf('{{Herzliche Grüße}} = {{Liebe Grüße}}.', true, 'الاثنين رسالة خاصة.'),
+  tf('{{Dein Thomas}} كنكتبوها فالرسالة الخاصة.', true, '{{Dein ...}} + الاسم ← فالرسالة الخاصة.'),
+  tf('{{Sehr geehrter Herr Müller}} ← الـ Komma إجباري.', true, 'Komma obligatorisch.'),
+  tf('{{Sehr geehrte Frau Müller}} كاينة فالرسالة الرسمية.', true, '{{Frau}} ← {{geehrte}}.'),
+  fl('Sehr geehrter ___ Müller,', 'Herr', '{{Herr}} (سيد).', 'Herr / Frau'),
+  fl('Sehr ___ Frau Müller,', 'geehrte', '{{Frau}} ← {{geehrte}}.', 'geehrt...'),
+  fl('Sehr geehrte ___ und Herren,', 'Damen', '{{Damen und Herren}}.', 'Damen'),
+  fl('Mit freundlichen ___', 'Grüßen', '{{Mit freundlichen Grüßen}}.', 'Grüßen'),
+  fl('Herzliche ___', 'Grüße', '{{Herzliche Grüße}}.', 'Grüße'),
+  fl('Liebe ___,', 'Freunde', '{{Liebe Freunde,}}.', 'Freunde'),
+  fl('Die ___ (التوقيع)', 'Unterschrift', '{{Die Unterschrift}}.', 'Unter...'),
+  fl('Die ___ (التحية الافتتاحية)', 'Anrede', '{{Die Anrede}}.', 'An...'),
+  fl('Der ___ (الخاتمة)', 'Schluss', '{{Der Schluss}}.', 'Schl...'),
+  mt([['Die Anrede', 'التحية الافتتاحية'], ['Der Haupttext', 'النص الأساسي'], ['Der Schluss', 'الخاتمة'], ['Die Unterschrift', 'التوقيع'], ['Ort - Datum', 'المكان والتاريخ']], 'أجزاء الرسالة (Der Brief).'),
+  mt([['Sehr geehrte Damen und Herren,', 'رسمي (التحية)'], ['Lieber Ahmed,', 'خاص (التحية)'], ['Mit freundlichen Grüßen', 'رسمي (الخاتمة)'], ['Herzliche Grüße', 'خاص (الخاتمة)']], 'رسمي ولا خاص.'),
+  od(['Sehr', 'geehrter', 'Herr', 'Müller,'], 'Anrede رسمية.'),
+  od(['Sehr', 'geehrte', 'Damen', 'und', 'Herren,'], 'Anrede رسمية.'),
+  od(['Mit', 'freundlichen', 'Grüßen'], 'Schluss رسمي.'),
+  od(['Liebe', 'Grüße,', 'Dein', 'Thomas'], 'Schluss + توقيع فالرسالة الخاصة.')
+];
+
+module.exports = [
+  { id: 'l-begruessung', sec: L, title: 'Die Begrüßung und der Abschied', ar: 'التحية والوداع',
+    n: R([['Die Begrüßung (التحية)'], ['Hallo!', 'مرحبا'], ['Guten Tag', 'نهار سعيد / مرحبا'], ['Guten Abend', 'مساء الخير'], ['Salut', 'سلام (بين الصحاب)'], ['Moin', 'مرحبا<br>(شمال ألمانيا، هامبورغ)'], ['Der Abschied (الوداع)'], ['Tschüss / Tschüs', 'بالسلامة (غير رسمي)'], ['Salut', 'بالسلامة (بين الصحاب)'], ['Auf Wiedersehen', 'إلى اللقاء (وجها لوجه)'], ['Auf Wiederhören', 'إلى اللقاء (فالتيليفون)'], ['Gute Nacht', 'ليلة سعيدة (تصبح على خير)'], ['Bis später', 'نتلاقاو من بعد (غالبا فنفس نهار)'], ['Bis bald', 'à bientôt (نشوفك قريب)'], ['Bis dahin wünsche ich dir viel Glück.', 'حتى ذلك الحين كنتمنى ليك بالتوفيق']]), q: gruss },
+  { id: 'l-termin', sec: L, title: 'Einen Termin vereinbaren / ausmachen', ar: 'تحديد موعد',
+    n: R([['السؤال'], ['Sag mal, hast du heute was vor?', 'قول ليا، واش عندك شي برنامج اليوم؟'], ['Sag mal, hast du heute Zeit?', 'قول ليا، واش عندك الوقت اليوم؟'], ['😊 جواب إيجابي'], ['Ja, natürlich.', 'أه، طبعا'], ['Das ist eine gute Idee.', 'هادي فكرة مزيانة'], ['Die Idee gefällt mir.', 'الفكرة عاجباني'], ['Selbstverständlich / Natürlich.', 'طبعا'], ['In Ordnung.', 'موافق'], ['Ist das für dich in Ordnung?', 'واش هادشي مناسب ليك؟'], ['Ja, das ist in Ordnung.', 'أه، هادشي مناسب'], ['☹ جواب سلبي'], ['Ich kann leider nicht.', 'للأسف ما نقدرش'], ['Da muss ich arbeiten.', 'خاصني نخدم'], ['Da darf ich nicht.', 'ما مسموحش ليا'], ['Das ist keine gute Idee.', 'هادي ماشي فكرة مزيانة'], ['Die Idee gefällt mir nicht.', 'الفكرة ما عاجباتنيش'], ['Ich habe leider keine Lust.', 'للأسف ما بغيتش'], ['Ich habe leider keine Zeit.', 'للأسف ما عنديش الوقت'], ['Ich habe leider kein Geld.', 'للأسف ما عنديش الفلوس'], ['❓ جواب غير معروف (متردد)'], ['Ich muss fragen.', 'خاصني نسول'], ['Ich weiß nicht.', 'ما كنعرفش']]), q: termin },
+  { id: 'l-brief', sec: L, title: 'Der Brief', ar: 'الرسالة',
+    n: R([['Brief offiziell (Chef, Arzt, Ämter...)'], ['Der Ort - das Datum', 'المكان - التاريخ'], ['Die Anrede', 'التحية الافتتاحية (Komma obligatorisch)'], ['Sehr geehrter Herr Müller,', 'السيد مولر (رجل)'], ['Sehr geehrte Frau Müller,', 'السيدة مولر (امرأة)'], ['Sehr geehrte Damen und Herren,', 'السيدات والسادة (ما كنعرفوش الشخص)'], ['Der Haupttext', 'النص الأساسي'], ['Der Schluss', 'الخاتمة'], ['Mit freundlichen Grüßen', 'مع أطيب التحيات'], ['Die Unterschrift', 'التوقيع: Thomas Müller'], ['Brief privat (Familie, Freunde)'], ['Der Ort - das Datum', 'المكان - التاريخ'], ['Die Anrede', 'التحية الافتتاحية'], ['Lieber Ahmed,', 'عزيزي Ahmed (ولد)'], ['Liebe Touria,', 'عزيزتي Touria (بنت)'], ['Liebe Freunde,', 'أصدقائي الأعزاء'], ['Der Haupttext', 'النص الأساسي'], ['Der Schluss', 'الخاتمة'], ['Herzliche Grüße = Liebe Grüße', 'أطيب التحيات'], ['Dein Thomas', 'صديقك Thomas (التوقيع)']]), q: brief }
+];
