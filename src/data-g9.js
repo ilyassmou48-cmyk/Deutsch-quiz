@@ -93,12 +93,12 @@ VB.forEach(function (v, i) {
 
 // Beispiele (sentences used in the questions)
 (function () {
-  var h = '<p dir="ltr" style="margin-top:16px"><b>Beispiele</b></p>';
+  var h = '<div dir="ltr" style="margin:18px 0 6px;text-align:right;font-weight:700">Beispiele</div>';
   VB.forEach(function (v) {
     if (!v[3]) return;
     var sent = v[3].replace(v[1], '<b>' + v[1] + '</b>');
-    h += '<p dir="ltr" style="margin:8px 0">' + sent + '<span class="gtr" dir="rtl">' + (TR2[v[3]] || '') + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</span></p>';
-    (EXTRA[v[0]] || []).forEach(function (e) { h += '<p dir="ltr" style="margin:8px 0">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '<span class="gtr" dir="rtl">' + TR2[e] + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</span></p>'; });
+    h += '<div dir="rtl" style="display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px"><bdi dir="ltr" class="de" style="flex:1.8;text-align:right;display:block">' + sent + '</bdi><div dir="rtl" style="flex:1;font-size:.8em;opacity:.8;text-align:left">' + (TR2[v[3]] || '') + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</div></div>';
+    (EXTRA[v[0]] || []).forEach(function (e) { h += '<div dir="rtl" style="display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px"><bdi dir="ltr" class="de" style="flex:1.8;text-align:right;display:block">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '</bdi><div dir="rtl" style="flex:1;font-size:.8em;opacity:.8;text-align:left">' + TR2[e] + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</div></div>'; });
   });
   NOTE += h;
 })();
