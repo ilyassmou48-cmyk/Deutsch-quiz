@@ -38,7 +38,8 @@ var VB = [
   ["backen", "gebacken", "", "Sie hat einen Kuchen gebacken."]
 ];
 var TR = {"sprechen": "يتكلم", "treffen": "يلتقي", "nehmen": "يأخذ", "essen": "يأكل", "lesen": "يقرأ", "schreiben": "يكتب", "gießen": "يسقي / يصب", "genießen": "يستمتع بـ", "trinken": "يشرب", "sehen": "يرى", "geben": "يعطي", "helfen": "يساعد", "finden": "يجد", "singen": "يغني", "gewinnen": "يربح", "verlieren": "يخسر", "beginnen": "يبدأ", "werfen": "يرمي", "vergessen": "ينسى", "verstehen": "يفهم", "empfehlen": "ينصح بـ", "entscheiden": "يقرر", "schneiden": "يقطع", "schließen": "يغلق", "bitten": "يطلب", "ziehen": "يجر", "riechen": "يشم", "backen": "يخبز", "schlafen": "ينعس"};
-var TR2 = {"Ich habe meinen Schlüssel gefunden.": "لقيت المفتاح ديالي.", "Wir haben das Spiel gewonnen.": "ربحنا المباراة.", "Er hat sein Handy verloren.": "هو ضيع التيليفون ديالو (il a perdu).", "Der Unterricht hat um acht Uhr begonnen.": "الدرس بدا على 8.", "Er hat den Ball geworfen.": "هو رمى الكرة.", "Ich habe das Passwort vergessen.": "نسيت كلمة السر.", "Ich habe die Aufgabe verstanden.": "فهمت التمرين.", "Ich habe das Brot geschnitten.": "قطعت الخبز.", "Sie hat die Tür geschlossen.": "هي سدات الباب.", "Er hat den Koffer gezogen.": "هو جر الفاليزة.", "Ich habe Kaffee gerochen.": "شميت القهوة.", "Sie hat einen Kuchen gebacken.": "هي خبزات كيك.", "Du hast laut gesprochen.": "هضرتي بصوت عالي.", "Er hat seinen Freund getroffen.": "هو تلاقى صاحبو.", "Du hast einen Kaffee genommen.": "خديتي قهوة.", "Sie hat einen Salat gegessen.": "هي كلات سلطة.", "Er hat ein Buch gelesen.": "هو قرا كتاب.", "Du hast früh geschlafen.": "نعستي بكري.", "Er hat einen Brief geschrieben.": "هو كتب رسالة.", "Er hat Blumen gegossen.": "هو سقى الورد.", "Ich habe Urlaub genossen.": "استمتعت بالعطلة.", "Sie hat Wasser getrunken.": "هي شربات الماء.", "Ich habe einen Film gesehen.": "شفت فيلم.", "Sie hat viel Geld gegeben.": "هي عطات بزاف ديال الفلوس.", "Er hat gestern geholfen.": "هو عاون البارح.", "Er hat ein Lied gesungen.": "هو غنى أغنية.", "Der Arzt hat mir Tabletten empfohlen.": "الطبيب نصحني بالكنانين.", "Ich habe um Hilfe gebeten.": "طلبت المساعدة."};
+var TR2 = {"Ich habe meinen Schlüssel gefunden.": "لقيت المفتاح ديالي.", "Wir haben das Spiel gewonnen.": "ربحنا المباراة.", "Er hat sein Handy verloren.": "هو ضيع التيليفون ديالو (il a perdu).", "Der Unterricht hat um acht Uhr begonnen.": "الدرس بدا على 8.", "Er hat den Ball geworfen.": "هو رمى الكرة.", "Ich habe das Passwort vergessen.": "نسيت كلمة السر.", "Ich habe die Aufgabe verstanden.": "فهمت التمرين.", "Ich habe das Brot geschnitten.": "قطعت الخبز.", "Sie hat die Tür geschlossen.": "هي سدات الباب.", "Er hat den Koffer gezogen.": "هو جر الفاليزة.", "Ich habe Kaffee gerochen.": "شميت القهوة.", "Sie hat einen Kuchen gebacken.": "هي خبزات كيك.", "Du hast laut gesprochen.": "هضرتي بصوت عالي.", "Er hat seinen Freund getroffen.": "هو تلاقى صاحبو.", "Du hast einen Kaffee genommen.": "خديتي قهوة.", "Sie hat einen Salat gegessen.": "هي كلات سلطة.", "Er hat ein Buch gelesen.": "هو قرا كتاب.", "Du hast früh geschlafen.": "نعستي بكري.", "Er hat einen Brief geschrieben.": "هو كتب رسالة.", "Er hat Blumen gegossen.": "هو سقى الورد.", "Ich habe Urlaub genossen.": "استمتعت بالعطلة.", "Sie hat Wasser getrunken.": "هي شربات الماء.", "Ich habe einen Film gesehen.": "شفت فيلم.", "Sie hat viel Geld gegeben.": "هي عطات بزاف ديال الفلوس.", "Er hat gestern geholfen.": "هو عاون البارح.", "Er hat ein Lied gesungen.": "هو غنى أغنية.", "Der Arzt hat mir Tabletten empfohlen.": "الطبيب نصحني بالكنانين.", "Ich habe um Hilfe gebeten.": "طلبت المساعدة.", "Wir haben den Bus genommen.": "ركبنا الطوبيس / خذينا الطوبيس.", "Wir haben ein Taxi genommen.": "خذينا طاكسي.", "Ich habe den Zug genommen.": "خديت القطار.", "Er hat ein Taxi genommen.": "خدا طاكسي."};
+var EXTRA = {"nehmen": ["Wir haben den Bus genommen.", "Wir haben ein Taxi genommen.", "Ich habe den Zug genommen.", "Er hat ein Taxi genommen."]};
 var rows = VB.map(function (v, i) { return [String(i + 1), v[0] + '<span class="gtr" dir="rtl">' + TR[v[0]] + '</span>', '<b>' + v[1] + '</b>', v[2]]; });
 var GR = [
   ['Gruppe 1', 'e → o', ['sprechen', 'treffen', 'nehmen', 'helfen', 'empfehlen', 'werfen']],
@@ -96,6 +97,7 @@ VB.forEach(function (v, i) {
     if (!v[3]) return;
     var sent = v[3].replace(v[1], '<b>' + v[1] + '</b>');
     h += '<p dir="ltr" style="margin:8px 0">' + sent + '<span class="gtr" dir="rtl">' + (TR2[v[3]] || '') + '</span></p>';
+    (EXTRA[v[0]] || []).forEach(function (e) { h += '<p dir="ltr" style="margin:8px 0">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '<span class="gtr" dir="rtl">' + TR2[e] + '</span></p>'; });
   });
   NOTE += h;
 })();
@@ -104,6 +106,14 @@ VB.forEach(function (v) {
   var s = v[3], blank = s.replace(v[1], '___');
   var f1 = fl('{{' + blank + '}} (' + v[0] + ')', [v[1]], '{{' + s + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[s]; q.push(f1);
   var t = s.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + s + '}}'); o1.tr2 = TR2[s]; q.push(o1); }
+});
+Object.keys(EXTRA).forEach(function (nm) {
+  var v = VB.filter(function (x) { return x[0] === nm; })[0];
+  EXTRA[nm].forEach(function (sx) {
+    var blank = sx.replace(v[1], '___');
+    var f1 = fl('{{' + blank + '}} (' + v[0] + ')', [v[1]], '{{' + sx + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[sx]; q.push(f1);
+    var t = sx.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + sx + '}}'); o1.tr2 = TR2[sx]; q.push(o1); }
+  });
 });
 q = q.concat([
   mc('شنو هي القاعدة ديال الـ Partizip II مع starke Verben؟', 'ge + Stamm (كيتبدل) + en', ['ge + Stamm + t', 'Stamm + en', 'ge + Infinitiv + t'], '{{sprechen → gesprochen}}.'),
