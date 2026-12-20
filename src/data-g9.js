@@ -19,7 +19,7 @@ var VB = [
   ["trinken", "getrunken", "", "Sie hat Wasser getrunken."],
   ["sehen", "gesehen", "", "Ich habe einen Film gesehen."],
   ["geben", "gegeben", "", "Sie hat viel Geld gegeben."],
-  ["helfen", "geholfen", "", "Er hat gestern geholfen."],
+  ["helfen", "geholfen", "(helfen ديما يحتاج Dativ)", "Er hat gestern geholfen."],
   ["finden", "gefunden", "", "Ich habe meinen Schlüssel gefunden."],
   ["singen", "gesungen", "", "Er hat ein Lied gesungen."],
   ["gewinnen", "gewonnen", "Präfix ge- ديجا كاين", "Wir haben das Spiel gewonnen."],
@@ -38,8 +38,9 @@ var VB = [
   ["backen", "gebacken", "", "Sie hat einen Kuchen gebacken."]
 ];
 var TR = {"sprechen": "يتكلم", "treffen": "يلتقي", "nehmen": "يأخذ", "essen": "يأكل", "lesen": "يقرأ", "schreiben": "يكتب", "gießen": "يسقي / يصب", "genießen": "يستمتع بـ", "trinken": "يشرب", "sehen": "يرى", "geben": "يعطي", "helfen": "يساعد", "finden": "يجد", "singen": "يغني", "gewinnen": "يربح", "verlieren": "يخسر", "beginnen": "يبدأ", "werfen": "يرمي", "vergessen": "ينسى", "verstehen": "يفهم", "empfehlen": "ينصح بـ", "entscheiden": "يقرر", "schneiden": "يقطع", "schließen": "يغلق", "bitten": "يطلب", "ziehen": "يجر", "riechen": "يشم", "backen": "يخبز", "schlafen": "ينعس"};
-var TR2 = {"Ich habe meinen Schlüssel gefunden.": "لقيت المفتاح ديالي.", "Wir haben das Spiel gewonnen.": "ربحنا المباراة.", "Er hat sein Handy verloren.": "هو ضيع التيليفون ديالو (il a perdu).", "Der Unterricht hat um acht Uhr begonnen.": "الدرس بدا على 8.", "Er hat den Ball geworfen.": "هو رمى الكرة.", "Ich habe das Passwort vergessen.": "نسيت كلمة السر.", "Ich habe die Aufgabe verstanden.": "فهمت التمرين.", "Ich habe das Brot geschnitten.": "قطعت الخبز.", "Sie hat die Tür geschlossen.": "هي سدات الباب.", "Er hat den Koffer gezogen.": "هو جر الفاليزة.", "Ich habe Kaffee gerochen.": "شميت القهوة.", "Sie hat einen Kuchen gebacken.": "هي خبزات كيك.", "Du hast laut gesprochen.": "هضرتي بصوت عالي.", "Er hat seinen Freund getroffen.": "هو تلاقى صاحبو.", "Du hast einen Kaffee genommen.": "خديتي قهوة.", "Sie hat einen Salat gegessen.": "هي كلات سلطة.", "Er hat ein Buch gelesen.": "هو قرا كتاب.", "Du hast früh geschlafen.": "نعستي بكري.", "Er hat einen Brief geschrieben.": "هو كتب رسالة.", "Er hat Blumen gegossen.": "هو سقى الورد.", "Ich habe Urlaub genossen.": "استمتعت بالعطلة.", "Sie hat Wasser getrunken.": "هي شربات الماء.", "Ich habe einen Film gesehen.": "شفت فيلم.", "Sie hat viel Geld gegeben.": "هي عطات بزاف ديال الفلوس.", "Er hat gestern geholfen.": "هو عاون البارح.", "Er hat ein Lied gesungen.": "هو غنى أغنية.", "Der Arzt hat mir Tabletten empfohlen.": "الطبيب نصحني بالكنانين.", "Ich habe um Hilfe gebeten.": "طلبت المساعدة.", "Wir haben den Bus genommen.": "ركبنا الطوبيس / خذينا الطوبيس.", "Wir haben ein Taxi genommen.": "خذينا طاكسي.", "Ich habe den Zug genommen.": "خديت القطار.", "Er hat ein Taxi genommen.": "خدا طاكسي."};
-var EXTRA = {"nehmen": ["Wir haben den Bus genommen.", "Wir haben ein Taxi genommen.", "Ich habe den Zug genommen.", "Er hat ein Taxi genommen."]};
+var TR2 = {"Ich habe meinen Schlüssel gefunden.": "لقيت المفتاح ديالي.", "Wir haben das Spiel gewonnen.": "ربحنا المباراة.", "Er hat sein Handy verloren.": "هو ضيع التيليفون ديالو (il a perdu).", "Der Unterricht hat um acht Uhr begonnen.": "الدرس بدا على 8.", "Er hat den Ball geworfen.": "هو رمى الكرة.", "Ich habe das Passwort vergessen.": "نسيت كلمة السر.", "Ich habe die Aufgabe verstanden.": "فهمت التمرين.", "Ich habe das Brot geschnitten.": "قطعت الخبز.", "Sie hat die Tür geschlossen.": "هي سدات الباب.", "Er hat den Koffer gezogen.": "هو جر الفاليزة.", "Ich habe Kaffee gerochen.": "شميت القهوة.", "Sie hat einen Kuchen gebacken.": "هي خبزات كيك.", "Du hast laut gesprochen.": "هضرتي بصوت عالي.", "Er hat seinen Freund getroffen.": "هو تلاقى صاحبو.", "Du hast einen Kaffee genommen.": "خديتي قهوة.", "Sie hat einen Salat gegessen.": "هي كلات سلطة.", "Er hat ein Buch gelesen.": "هو قرا كتاب.", "Du hast früh geschlafen.": "نعستي بكري.", "Er hat einen Brief geschrieben.": "هو كتب رسالة.", "Er hat Blumen gegossen.": "هو سقى الورد.", "Ich habe Urlaub genossen.": "استمتعت بالعطلة.", "Sie hat Wasser getrunken.": "هي شربات الماء.", "Ich habe einen Film gesehen.": "شفت فيلم.", "Sie hat viel Geld gegeben.": "هي عطات بزاف ديال الفلوس.", "Er hat gestern geholfen.": "هو عاون البارح.", "Er hat ein Lied gesungen.": "هو غنى أغنية.", "Der Arzt hat mir Tabletten empfohlen.": "الطبيب نصحني بالكنانين.", "Ich habe um Hilfe gebeten.": "طلبت المساعدة.", "Wir haben den Bus genommen.": "ركبنا الطوبيس / خذينا الطوبيس.", "Wir haben ein Taxi genommen.": "خذينا طاكسي.", "Ich habe den Zug genommen.": "خديت القطار.", "Er hat ein Taxi genommen.": "خدا طاكسي.", "Ich habe meinem Bruder geholfen.": "عاونت خويا."};
+var EXTRA = {"nehmen": ["Wir haben den Bus genommen.", "Wir haben ein Taxi genommen.", "Ich habe den Zug genommen.", "Er hat ein Taxi genommen."], "helfen": ["Ich habe meinem Bruder geholfen."]};
+function dv(n) { return n === 'helfen' ? ' (ديما يحتاج Dativ)' : ''; }
 var rows = VB.map(function (v, i) { return [String(i + 1), v[0] + '<span class="gtr" dir="rtl">' + TR[v[0]] + '</span>', '<b>' + v[1] + '</b>', v[2]]; });
 var GR = [
   ['Gruppe 1', 'e → o', ['sprechen', 'treffen', 'nehmen', 'helfen', 'empfehlen', 'werfen']],
@@ -84,10 +85,10 @@ function wrongs(inf, pp, k) {
   var r = out.slice(0, 4); return [r[k % r.length], r[(k + 1) % r.length], r[(k + 2) % r.length]];
 }
 VB.forEach(function (v, i) {
-  var m1 = mc('شنو هو الـ Partizip II ديال {{' + v[0] + '}}؟', v[1], wrongs(v[0], v[1], i), '{{' + v[0] + ' → ' + v[1] + '}}' + (v[2] ? ' (' + v[2] + ')' : '') + '.'); m1.tr2 = TR[v[0]] + ' ({{' + v[0] + '}})'; q.push(m1);
+  var m1 = mc('شنو هو الـ Partizip II ديال {{' + v[0] + '}}' + dv(v[0]) + '؟', v[1], wrongs(v[0], v[1], i), '{{' + v[0] + ' → ' + v[1] + '}}' + (v[2] ? (v[2].charAt(0) === '(' ? ' ' + v[2] : ' (' + v[2] + ')') : '') + '.'); m1.tr2 = TR[v[0]] + ' ({{' + v[0] + '}})' + dv(v[0]); q.push(m1);
 });
 ['sprechen', 'treffen', 'nehmen', 'essen', 'lesen', 'schlafen', 'schreiben', 'trinken', 'sehen', 'geben', 'helfen', 'finden', 'singen', 'werfen', 'schneiden', 'schließen', 'ziehen', 'backen'].forEach(function (nm) {
-  var v = VB.filter(function (x) { return x[0] === nm; })[0]; var f0 = fl('{{' + v[0] + '}} → Partizip II: ___', [v[1]], '{{' + v[0] + ' → ' + v[1] + '}}.', v[1].charAt(0) + '...'); f0.tr2 = TR[v[0]] + ' ({{' + v[0] + '}})'; q.push(f0);
+  var v = VB.filter(function (x) { return x[0] === nm; })[0]; var f0 = fl('{{' + v[0] + '}}' + dv(v[0]) + ' → Partizip II: ___', [v[1]], '{{' + v[0] + ' → ' + v[1] + '}}' + dv(v[0]) + '.', v[1].charAt(0) + '...'); f0.tr2 = TR[v[0]] + ' ({{' + v[0] + '}})' + dv(v[0]); q.push(f0);
 });
 
 // Beispiele (sentences used in the questions)
@@ -96,23 +97,23 @@ VB.forEach(function (v, i) {
   VB.forEach(function (v) {
     if (!v[3]) return;
     var sent = v[3].replace(v[1], '<b>' + v[1] + '</b>');
-    h += '<p dir="ltr" style="margin:8px 0">' + sent + '<span class="gtr" dir="rtl">' + (TR2[v[3]] || '') + '</span></p>';
-    (EXTRA[v[0]] || []).forEach(function (e) { h += '<p dir="ltr" style="margin:8px 0">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '<span class="gtr" dir="rtl">' + TR2[e] + '</span></p>'; });
+    h += '<p dir="ltr" style="margin:8px 0">' + sent + '<span class="gtr" dir="rtl">' + (TR2[v[3]] || '') + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</span></p>';
+    (EXTRA[v[0]] || []).forEach(function (e) { h += '<p dir="ltr" style="margin:8px 0">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '<span class="gtr" dir="rtl">' + TR2[e] + (v[0] === 'helfen' ? ' (helfen ديما يحتاج Dativ)' : '') + '</span></p>'; });
   });
   NOTE += h;
 })();
 VB.forEach(function (v) {
   if (!v[3]) return;
   var s = v[3], blank = s.replace(v[1], '___');
-  var f1 = fl('{{' + blank + '}} (' + v[0] + ')', [v[1]], '{{' + s + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[s]; q.push(f1);
-  var t = s.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + s + '}}'); o1.tr2 = TR2[s]; q.push(o1); }
+  var f1 = fl('{{' + blank + '}} (' + v[0] + (v[0] === 'helfen' ? ' · ديما يحتاج Dativ' : '') + ')', [v[1]], '{{' + s + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[s] + dv(v[0]); q.push(f1);
+  var t = s.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + s + '}}'); o1.tr2 = TR2[s] + dv(v[0]); q.push(o1); }
 });
 Object.keys(EXTRA).forEach(function (nm) {
   var v = VB.filter(function (x) { return x[0] === nm; })[0];
   EXTRA[nm].forEach(function (sx) {
     var blank = sx.replace(v[1], '___');
-    var f1 = fl('{{' + blank + '}} (' + v[0] + ')', [v[1]], '{{' + sx + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[sx]; q.push(f1);
-    var t = sx.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + sx + '}}'); o1.tr2 = TR2[sx]; q.push(o1); }
+    var f1 = fl('{{' + blank + '}} (' + v[0] + (v[0] === 'helfen' ? ' · ديما يحتاج Dativ' : '') + ')', [v[1]], '{{' + sx + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[sx] + dv(v[0]); q.push(f1);
+    var t = sx.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + sx + '}}'); o1.tr2 = TR2[sx] + dv(v[0]); q.push(o1); }
   });
 });
 q = q.concat([
@@ -132,7 +133,7 @@ q = q.concat([
   tf('الـ Partizip II ديال starke Verben كيسالي بـ {{-t}}.', false, 'كيسالي بـ {{-en}}.'),
   tf('الـ Partizip II كيجي فآخر الجملة.', true, '{{Ich habe einen Brief geschrieben.}}'),
   mt([['sprechen', 'gesprochen'], ['treffen', 'getroffen'], ['nehmen', 'genommen'], ['essen', 'gegessen'], ['lesen', 'gelesen']], 'starke Verben.'),
-  mt([['schreiben', 'geschrieben'], ['trinken', 'getrunken'], ['sehen', 'gesehen'], ['geben', 'gegeben'], ['helfen', 'geholfen']], 'starke Verben.'),
+  mt([['schreiben', 'geschrieben'], ['trinken', 'getrunken'], ['sehen', 'gesehen'], ['geben', 'gegeben'], ['helfen (ديما يحتاج Dativ)', 'geholfen']], 'starke Verben.'),
   mt([['finden', 'gefunden'], ['singen', 'gesungen'], ['schlafen', 'geschlafen'], ['gewinnen', 'gewonnen'], ['werfen', 'geworfen']], 'starke Verben.'),
   mt([['verlieren', 'verloren'], ['beginnen', 'begonnen'], ['verstehen', 'verstanden'], ['empfehlen', 'empfohlen'], ['entscheiden', 'entschieden']], 'untrennbare Verben ← بلا ge.'),
   mt([['schneiden', 'geschnitten'], ['schließen', 'geschlossen'], ['bitten', 'gebeten'], ['ziehen', 'gezogen'], ['backen', 'gebacken']], 'starke Verben.')
