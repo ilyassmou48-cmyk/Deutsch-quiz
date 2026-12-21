@@ -15,14 +15,14 @@ var VB = [
   ["schlafen", "geschlafen", "", "Du hast früh geschlafen."],
   ["schreiben", "geschrieben", "", "Er hat einen Brief geschrieben."],
   ["gießen", "gegossen", "", "Er hat Blumen gegossen."],
-  ["genießen", "genossen", "Präfix ge- ديجا كاين", "Ich habe Urlaub genossen."],
+  ["genießen", "genossen", "", "Ich habe Urlaub genossen."],
   ["trinken", "getrunken", "", "Sie hat Wasser getrunken."],
   ["sehen", "gesehen", "", "Ich habe einen Film gesehen."],
   ["geben", "gegeben", "", "Sie hat viel Geld gegeben."],
   ["helfen", "geholfen", "(helfen ديما يحتاج Dativ)", "Er hat gestern geholfen."],
   ["finden", "gefunden", "", "Ich habe meinen Schlüssel gefunden."],
   ["singen", "gesungen", "", "Er hat ein Lied gesungen."],
-  ["gewinnen", "gewonnen", "Präfix ge- ديجا كاين", "Wir haben das Spiel gewonnen."],
+  ["gewinnen", "gewonnen", "", "Wir haben das Spiel gewonnen."],
   ["verlieren", "verloren", "untrennbar (ver-)", "Er hat sein Handy verloren."],
   ["beginnen", "begonnen", "untrennbar (be-)", "Der Unterricht hat um acht Uhr begonnen."],
   ["werfen", "geworfen", "", "Er hat den Ball geworfen."],
@@ -69,9 +69,8 @@ var NOTE = fm('<div class="gp8"><div class="gp8h" dir="ltr"><b>Das Perfekt: star
   tbl(['Präsens', 'Perfekt mit haben'], [['Du sprichst laut.', 'Du hast laut <b>gesprochen</b>.'], ['Er trifft seinen Freund.', 'Er hat seinen Freund <b>getroffen</b>.'], ['Du nimmst einen Kaffee.', 'Du hast einen Kaffee <b>genommen</b>.'], ['Sie isst einen Salat.', 'Sie hat einen Salat <b>gegessen</b>.'], ['Er liest ein Buch.', 'Er hat ein Buch <b>gelesen</b>.'], ['Du schläfst früh.', 'Du hast früh <b>geschlafen</b>.'], ['Er schreibt einen Brief.', 'Er hat einen Brief <b>geschrieben</b>.'], ['Er gießt Blumen.', 'Er hat Blumen <b>gegossen</b>.'], ['Ich genieße Urlaub.', 'Ich habe Urlaub <b>genossen</b>.'], ['Sie trinkt Wasser.', 'Sie hat Wasser <b>getrunken</b>.']]) +
   grp() +
   '<p dir="rtl"><b>إمتى ما كنزيدوش ge؟</b></p>' +
-  '<p dir="rtl">1) إلا كان الفعل ديجا فيه <bdi class="de" dir="ltr"><b>Präfix ge-</b></bdi> (ماشي غير حرف <bdi class="de" dir="ltr">ge</bdi> فالجذع): <bdi class="de" dir="ltr">gewinnen → <b>gewonnen</b></bdi> · <bdi class="de" dir="ltr">genießen → <b>genossen</b></bdi>.<br>ولكن إلا كان <bdi class="de" dir="ltr">ge</bdi> غير جزء من الجذع (<bdi class="de" dir="ltr">Stamm</bdi>) بحال <bdi class="de" dir="ltr">gehen</bdi> و<bdi class="de" dir="ltr">geben</bdi>، كنزيدو <bdi class="de" dir="ltr">ge</bdi> عادي: <bdi class="de" dir="ltr">geben → <b>gegeben</b> · gehen → <b>gegangen</b></bdi></p>' +
-  '<p dir="rtl">2) <bdi class="de" dir="ltr"><b>untrennbare Verben</b></bdi> (<bdi class="de" dir="ltr">be-, ver-, emp-, ent-</bdi>): ما كنزيدوش ge:<br><bdi class="de" dir="ltr">verlieren → <b>verloren</b> · beginnen → <b>begonnen</b> · verstehen → <b>verstanden</b> · empfehlen → <b>empfohlen</b> · entscheiden → <b>entschieden</b></bdi></p>' +
-  '<p dir="rtl">3) <bdi class="de" dir="ltr">vergessen → <b>vergessen</b></bdi>: الـ Partizip II بحال الـ Infinitiv بالضبط.</p>'
+  '<p dir="rtl">1) <bdi class="de" dir="ltr"><b>untrennbare Verben</b></bdi> (<bdi class="de" dir="ltr">be-, ver-, emp-, ent-</bdi>): ما كنزيدوش ge:<br><bdi class="de" dir="ltr">verlieren → <b>verloren</b> · beginnen → <b>begonnen</b> · verstehen → <b>verstanden</b> · empfehlen → <b>empfohlen</b> · entscheiden → <b>entschieden</b></bdi></p>' +
+  '<p dir="rtl">2) <bdi class="de" dir="ltr">vergessen → <b>vergessen</b></bdi>: الـ Partizip II بحال الـ Infinitiv بالضبط.</p>'
 );
 
 var q = [];
@@ -122,11 +121,9 @@ q = q.concat([
   mc('مع شنو Hilfsverb كيجيو هاد الأفعال فهاد الدرس؟', 'haben', ['sein', 'werden', 'können'], '{{Ich habe einen Brief geschrieben.}}'),
   mc('بأي حرف كيسالي الـ Partizip II ديال starke Verben؟', '-en', ['-t', '-ge', '-ieren'], '{{gesprochen, geschrieben, getrunken}}.'),
   mc('علاش {{verlieren}} ← {{verloren}} (بلا ge)؟', 'حيت هو untrennbares Verb (ver-)', ['حيت كيسالي بـ -ieren', 'حيت هو Modalverb', 'حيت كيجي مع sein'], '{{untrennbare Verben}} ما كيزيدوش ge.'),
-  mc('علاش {{gewinnen}} ← {{gewonnen}} (ما بقاش gegewonnen)؟', 'حيت ge ديجا كاين فالفعل', ['حيت هو Modalverb', 'حيت عندو Präfix ver-', 'حيت كيسالي بـ -ieren'], '{{gewinnen ⇒ gewonnen}}.'),
   mc('شنو هو الـ Partizip II ديال {{vergessen}}؟', 'vergessen', ['gevergessen', 'vergesst', 'gevergesst'], 'بحال الـ Infinitiv بالضبط.'),
   tf('{{gesprecht}} صحيحة.', false, '{{sprechen → gesprochen}}.'),
   tf('{{gesprochen}} هو الـ Partizip II ديال {{sprechen}}.', true, '{{ge + sproch + en}}.'),
-  tf('{{gegewonnen}} صحيحة.', false, '{{gewinnen → gewonnen}}.'),
   tf('{{verloren}} هو الـ Partizip II ديال {{verlieren}}.', true, '{{ver-}} untrennbar ← بلا ge.'),
   tf('{{gebeginnen}} صحيحة.', false, '{{beginnen → begonnen}}.'),
   tf('{{gegessen}} هو الـ Partizip II ديال {{essen}}.', true, '{{ge + gess + en}}.'),
