@@ -170,7 +170,7 @@ var naturX = [
   fl('Das Wetter ist ___. (فيه الريح)', 'windig', '{{windig}}', 'w...'),
   od(['Der', 'Mond', 'ist', 'schön.'], '{{Der Mond ist schön}} = القمر زوين.')
 ];
-var woerter2 = parse(['noch|encore (مازال / كذلك)', 'besser|better (أحسن)', 'vielen Dank|شكرا جزيلا', 'circa / etwa / ungefähr|تقريبا', 'raus|خرج (برا)', 'sondern|بل', 'gegen|ضد', 'schade|dommage (للأسف)', 'je nach|كل حسب', 'trotzdem|malgré (مع ذلك)', 'überhaupt nicht|أبدا (point)', 'sofort|حالا', 'gern|بكل سرور (كيعجبني)', 'lieber|أفضل (كنفضل)', 'gemeinsam|ensemble (together)', 'gegenseitig|متبادل', 'wegen|بسبب', 'es gibt|يوجد', 'aus Versehen|بالغلط', '-los|بدون ...', 'Los!|let\'s go (يالله)', 'Darf ich bitte durch?|نقدر ندوز؟', 'Ich möchte eine Pause machen|بغيت ندير استراحة', 'Vergiss das nicht|لا تنسى ذلك', 'Ich wiederhole|سأكرر', 'Stimmt so|خلي الباقي']);
+var woerter2 = parse(['noch|encore (مازال / كذلك)', 'besser|better (أحسن)', 'vielen Dank|شكرا جزيلا', 'circa / etwa / ungefähr|تقريبا', 'raus|خرج (برا)', 'sondern|بل', 'gegen|ضد', 'schade|dommage (للأسف)', 'je nach|على حسب', 'trotzdem|malgré (مع ذلك)', 'überhaupt nicht|أبدا (point)', 'sofort|حالا', 'gern|بكل سرور (كيعجبني)', 'lieber|أفضل (كنفضل)', 'gemeinsam|ensemble (together)', 'gegenseitig|متبادل', 'wegen|بسبب', 'es gibt|يوجد', 'aus Versehen|بالغلط', '-los|بدون ...', 'Los!|let\'s go (يالله)', 'Darf ich bitte durch?|نقدر ندوز؟', 'Ich möchte eine Pause machen|بغيت ندير استراحة', 'Vergiss das nicht|لا تنسى ذلك', 'Ich wiederhole|سأكرر', 'Stimmt so|خلي الباقي']);
 woerter2.pop();
 var woerter2X = [
   mc('شنو كتقول ملي بغيتي تدوز من بين الناس؟', 'Darf ich bitte durch?', ['Ich möchte bestellen', 'Vergiss das nicht', 'Stimmt so'], '{{Darf ich bitte durch?}} = نقدر ندوز؟'),

@@ -141,6 +141,7 @@
 
   /* ---------- results ---------- */
   function results() {
+    sessClear();
     var n = S.qs.length, p = Math.round(S.score / n * 100);
     stopTimer();
     if (S.exam) { stats.exams++; if (p > stats.bestExam) stats.bestExam = p; }

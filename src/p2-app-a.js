@@ -124,7 +124,7 @@
     d.questions.forEach(function (q, i) { q._i = i; });
     var valid = {}; d.questions.forEach(function (q) { valid[q.id] = 1; });
     Object.keys(bank).forEach(function (k) { if (!valid[k]) delete bank[k]; });
-    levels(); cloudInit();
+    levels(); cloudInit(); sessRestore();
   }
   function fail() {
     app.innerHTML = '<div class="err"><p>ما قدرناش نحمّلو الأسئلة.</p><p><button class="btn" id="retry" type="button">عاود جرّب</button></p></div>';
@@ -150,7 +150,7 @@
     var done = Object.keys(ach).length;
     app.innerHTML =
       '<header class="top"><span class="kicker">Deutsch</span><h1>Das große <span class="swipe">Quiz</span></h1><p class="sub">اختار المستوى باش تبدا' + (cloud ? ' · ☁️ التقدم ديالك محفوظ' : '') + '</p></header>' +
-      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 21 دجنبر 2026 (زدنا أسماء جديدة فـ Artikel-Training وجمل جديدة فـ Das Perfekt الجزء الثاني وكلمة جديدة فـ Alltag & Höflichkeit)</div></div>' +
+      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 21 دجنبر 2026 (زدنا أسماء جديدة فـ Artikel-Training وجمل جديدة فـ Das Perfekt الجزء الثاني، وكلمة جديدة فـ Alltag & Höflichkeit)</div></div>' +
       '<button class="lvl" type="button" data-act="a1"><span class="lv-h"><span class="lv-t">A1</span><span class="lv-s">المستوى الأول</span></span>' +
       '<span class="de lv-p">Grammatik · Lektionen · Vokabular</span>' +
       '<span class="sub">' + DB.questions.length + ' سؤال · ' + tps.length + ' موضوع</span>' +
@@ -250,7 +250,7 @@
   app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b || !DB) return;
     var a = b.dataset.act, y;
-    if (a === 'a1' || a === 'home') { newSeen = NEWID; store.set('dq-newseen', NEWID); home(); }
+    if (a === 'a1' || a === 'home') { sessClear(); newSeen = NEWID; store.set('dq-newseen', NEWID); home(); }
     else if (a === 'levels') levels();
     else if (a === 'count') { settings.count = b.dataset.n === 'all' ? 'all' : +b.dataset.n; saveAll(); y = window.pageYOffset; home(); window.scrollTo(0, y); }
     else if (a === 'fold') { curSec = curSec === b.dataset.sec ? null : b.dataset.sec; $('#tl').innerHTML = listHTML(); var fb = $('#tl').querySelector('.fold[data-sec="' + b.dataset.sec + '"]'); if (fb && curSec) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
@@ -309,6 +309,29 @@
     });
     return qs;
   }
+  /* ---------- resume an unfinished session after a reload (within 30 min) ---------- */
+  var SESS_MAX = 30 * 60 * 1000;
+  function sessSave() {
+    if (!S || S.i >= S.qs.length) return;
+    var ids = function (a) { return a.map(function (q) { return q.id; }); };
+    store.set('dq-sess', { t: Date.now(), label: S.label, exam: S.exam, i: S.i, score: S.score, streak: S.streak, maxStreak: S.maxStreak || 0, mem: S.mem, fast: S.fast,
+      qs: ids(S.qs), pool: S.pool.length === DB.questions.length ? 'ALL' : ids(S.pool), wrong: S.wrong.map(function (w) { return { id: w.q.id, ans: w.ans }; }), per: S.per, times: S.times });
+  }
+  function sessClear() { try { localStorage.removeItem('dq-sess'); } catch (e) {} }
+  function sessRestore() {
+    if (S) return;
+    var s = store.get('dq-sess', null);
+    if (!s || !s.qs || Date.now() - s.t > SESS_MAX) { sessClear(); return; }
+    var m = {}; DB.questions.forEach(function (q) { m[q.id] = q; });
+    var get = function (id) { return m[id]; }, qs = s.qs.map(get);
+    if (qs.some(function (q) { return !q; }) || s.i >= qs.length) { sessClear(); return; }
+    var pool = s.pool === 'ALL' ? DB.questions : s.pool.map(get).filter(Boolean);
+    S = { pool: pool, label: s.label, qs: qs, i: s.i, score: s.score, wrong: (s.wrong || []).filter(function (w) { return m[w.id]; }).map(function (w) { return { q: m[w.id], ans: w.ans }; }), per: s.per || {}, done: false, streak: s.streak || 0,
+      exam: !!s.exam, times: s.times || [], mem: s.mem || 0, fast: s.fast || 0, maxStreak: s.maxStreak || 0, newAch: [], cur: null };
+    quiz();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) sessSave(); });
+  window.addEventListener('pagehide', sessSave);
   function start(pool, label, o) {
     o = o || {};
     if (!pool.length) return;
@@ -347,7 +370,7 @@
     card.className = 'card sec-' + SECC[tp.sec];
     card.innerHTML = '<div class="crumb"><span class="sec">' + tp.sec + (S.exam ? ' · امتحان' : '') + '</span><span class="tp">' + esc(tp.title) + (bank[q.id] && !S.exam ? ' <span class="rev">🔁 مراجعة</span>' : '') + '</span><span class="arg">' + esc(tp.ar) + '</span></div>' +
       '<div id="qb"></div><div id="fb" aria-live="polite"></div><div id="nav"></div>';
-    counters(); startTimer();
+    counters(); startTimer(); sessSave();
     R[q.t](q, $('#qb'));
   }
   function settle(q, ok, ans) {
