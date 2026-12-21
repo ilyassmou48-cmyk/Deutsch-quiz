@@ -268,6 +268,13 @@ function tp(id, title, ar, es, extra, o) {
   return { id: id, sec: V, title: title, ar: ar, n: table(es), q: (o && o.skipGen ? [] : gen(es, o)).concat(extra || []) };
 }
 var __A = tp('v-ausdruecke', 'Alltag & Höflichkeit', 'عبارات يومية ومجاملات', ausdr, ausdrX, { match: 4 });
+// 21 Dec: Versprochen added without touching the generated questions (ids stay stable)
+__A.n = table(ausdr.concat(parse(['Versprochen|وعد'])));
+__A.q = __A.q.concat([
+  mc('شنو معنى {{Versprochen!}}؟', 'وعد', ['شكرا', 'مع السلامة', 'ما عندي فكرة'], '{{Versprochen}} = وعد (من {{versprechen}}).'),
+  mc('شنو كنقول بالألمانية ملي نوعد شي واحد؟', 'Versprochen!', ['Keine Ahnung!', 'Gleichfalls!', 'Kein Problem!'], '{{Versprochen!}} = وعد!'),
+  fl('وعد = ___', ['Versprochen'], '{{Versprochen}} = وعد.', 'V...')
+]);
 seed = 134406283; // keep the PRNG state of the following topics unchanged (stable question ids)
 module.exports = [
   __A,
