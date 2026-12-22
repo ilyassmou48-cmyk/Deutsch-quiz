@@ -15,7 +15,7 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  var NEWID = '2026-12-21', NEWT = ['v7-duft', 'v7-beruf', 'v7-erstens', 'g-mit', 'l-koerper', 'g-tun', 'g-imperativ', 'l-schmerzen', 'v8-vogel', 'v8-krank', 'v8-verben', 'l-arzt', 'v8-arzt', 'v8-belohnen', 'v9-beschluss', 'v9-praxis', 'v9-treiben', 'v10-arzt', 'v10-bewegen', 'g-perfekt', 'g-perfekt2', 'v-artikel'], newSeen = store.get('dq-newseen', ''), newT = store.get('dq-newt', {});
+  var NEWID = '2026-12-22', NEWT = ['v7-duft', 'v7-beruf', 'v7-erstens', 'g-mit', 'l-koerper', 'g-tun', 'g-imperativ', 'l-schmerzen', 'v8-vogel', 'v8-krank', 'v8-verben', 'l-arzt', 'v8-arzt', 'v8-belohnen', 'v9-beschluss', 'v9-praxis', 'v9-treiben', 'v10-arzt', 'v10-bewegen', 'g-perfekt', 'g-perfekt2', 'v-artikel'], newSeen = store.get('dq-newseen', ''), newT = store.get('dq-newt', {});
   function isNewT(id) { return NEWT.indexOf(id) >= 0 && !newT[id]; }
   function seeT(id) { if (newT[id]) return; newT[id] = 1; store.set('dq-newt', newT); }
   var settings = store.get('dq-set', { count: 50, shuffle: true, timer: true });
@@ -150,7 +150,7 @@
     var done = Object.keys(ach).length;
     app.innerHTML =
       '<header class="top"><span class="kicker">Deutsch</span><h1>Das große <span class="swipe">Quiz</span></h1><p class="sub">اختار المستوى باش تبدا' + (cloud ? ' · ☁️ التقدم ديالك محفوظ' : '') + '</p></header>' +
-      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 21 دجنبر 2026 (زدنا أسماء جديدة فـ Artikel-Training وجمل جديدة فـ Das Perfekt الجزء الثاني، وكلمة جديدة فـ Alltag & Höflichkeit)</div></div>' +
+      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 22 دجنبر 2026 (زدنا جمل جديدة فـ Das Perfekt الجزء الثاني وأسماء جديدة فـ Artikel-Training)</div></div>' +
       '<button class="lvl" type="button" data-act="a1"><span class="lv-h"><span class="lv-t">A1</span><span class="lv-s">المستوى الأول</span></span>' +
       '<span class="de lv-p">Grammatik · Lektionen · Vokabular</span>' +
       '<span class="sub">' + DB.questions.length + ' سؤال · ' + tps.length + ' موضوع</span>' +
