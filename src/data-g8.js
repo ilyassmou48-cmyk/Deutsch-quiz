@@ -59,7 +59,8 @@ VB.forEach(function (v, i) {
 [0, 1, 2, 5, 6, 7, 8, 9, 13, 14, 15, 21, 24, 25].forEach(function (i) {
   var v = VB[i]; var f0 = fl('{{' + v[0] + '}} → Partizip II: ___', [v[1]], '{{' + v[0] + ' → ' + v[1] + '}}.', v[1].charAt(0) + '...'); f0.tr2 = TR[v[0]] + ' ({{' + v[0] + '}})'; q.push(f0);
 });
-var TR2 = {"Er hat mir das Foto gezeigt.": "هو وراني الصورة.", "Die Gäste haben Pizza bestellt.": "الضيوف طلبو بيتزا (commandé).", "Ich habe die Hausaufgaben gemacht.": "درت الواجبات المنزلية.", "Ich habe Deutsch gelernt.": "تعلمت الألمانية.", "Ich habe ein Brot gekauft.": "شريت خبزة.", "Er hat das Auto verkauft.": "هو باع الطوموبيل.", "Ich habe die Rechnung bezahlt.": "خلصت الفاتورة.", "Wir haben den Lehrer gefragt.": "سولنا الأستاذ.", "Sie hat nichts gesagt.": "هي ما قالت والو.", "Die Kinder haben Fußball gespielt.": "الأطفال لعبو كرة القدم.", "Ich habe gestern gearbeitet.": "خدمت البارح.", "Er hat in Berlin gewohnt.": "هو كان ساكن فبرلين.", "Ich habe meinen Schlüssel gesucht.": "قلبت على المفتاح ديالي.", "Wir haben lange gewartet.": "تسنينا بزاف.", "Ich habe einen Podcast gehört.": "سمعت بودكاست.", "Der Lehrer hat die Regel erklärt.": "الأستاذ شرح القاعدة.", "Sie hat Medizin studiert.": "هي قرات الطب.", "Ich habe mit meiner Mutter telefoniert.": "تكلمت مع ماما بالتيليفون.", "Ich habe das Fenster geöffnet.": "فتحت الشباك.", "Wir haben unsere Oma besucht.": "زرنا الجدة ديالنا.", "Ich habe das Bad geputzt.": "نظفت الحمام.", "Er hat Suppe gekocht.": "هو طيب الشوربة.", "Ich habe heute eingekauft.": "تسوقت اليوم.", "Ich habe das Essen vorbereitet.": "حضّرت الماكلة."};
+var EXTRA = {"zeigen": ["Ich habe meiner Mutter mein Auto gezeigt."]};
+var TR2 = {"Ich habe meiner Mutter mein Auto gezeigt.": "وريت أمي السيارة ديالي.", "Er hat mir das Foto gezeigt.": "هو وراني الصورة.", "Die Gäste haben Pizza bestellt.": "الضيوف طلبو بيتزا (commandé).", "Ich habe die Hausaufgaben gemacht.": "درت الواجبات المنزلية.", "Ich habe Deutsch gelernt.": "تعلمت الألمانية.", "Ich habe ein Brot gekauft.": "شريت خبزة.", "Er hat das Auto verkauft.": "هو باع الطوموبيل.", "Ich habe die Rechnung bezahlt.": "خلصت الفاتورة.", "Wir haben den Lehrer gefragt.": "سولنا الأستاذ.", "Sie hat nichts gesagt.": "هي ما قالت والو.", "Die Kinder haben Fußball gespielt.": "الأطفال لعبو كرة القدم.", "Ich habe gestern gearbeitet.": "خدمت البارح.", "Er hat in Berlin gewohnt.": "هو كان ساكن فبرلين.", "Ich habe meinen Schlüssel gesucht.": "قلبت على المفتاح ديالي.", "Wir haben lange gewartet.": "تسنينا بزاف.", "Ich habe einen Podcast gehört.": "سمعت بودكاست.", "Der Lehrer hat die Regel erklärt.": "الأستاذ شرح القاعدة.", "Sie hat Medizin studiert.": "هي قرات الطب.", "Ich habe mit meiner Mutter telefoniert.": "تكلمت مع ماما بالتيليفون.", "Ich habe das Fenster geöffnet.": "فتحت الشباك.", "Wir haben unsere Oma besucht.": "زرنا الجدة ديالنا.", "Ich habe das Bad geputzt.": "نظفت الحمام.", "Er hat Suppe gekocht.": "هو طيب الشوربة.", "Ich habe heute eingekauft.": "تسوقت اليوم.", "Ich habe das Essen vorbereitet.": "حضّرت الماكلة."};
 
 // Beispiele (sentences used in the questions)
 (function () {
@@ -68,6 +69,9 @@ var TR2 = {"Er hat mir das Foto gezeigt.": "هو وراني الصورة.", "Die
     if (!v[3]) return;
     var sent = v[3].replace(v[1], '<b>' + v[1] + '</b>');
     h += '<div dir="rtl" style="display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px"><bdi dir="ltr" class="de" style="flex:1.8;text-align:right;display:block">' + sent + '</bdi><div dir="rtl" style="flex:1;font-size:.8em;opacity:.8;text-align:left">' + (TR2[v[3]] || '') + '</div></div>';
+    (EXTRA[v[0]] || []).forEach(function (e) {
+      h += '<div dir="rtl" style="display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.5;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px"><bdi dir="ltr" class="de" style="flex:1.8;text-align:right;display:block">' + e.replace(v[1], '<b>' + v[1] + '</b>') + '</bdi><div dir="rtl" style="flex:1;font-size:.8em;opacity:.8;text-align:left">' + (TR2[e] || '') + '</div></div>';
+    });
   });
   NOTE += h;
 })();
@@ -77,6 +81,13 @@ VB.forEach(function (v) {
   var s = v[3], blank = s.replace(v[1], '___');
   var f1 = fl('{{' + blank + '}} (' + v[0] + ')', [v[1]], '{{' + s + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[s]; q.push(f1);
   var t = s.split(' '); if (t.length >= 3 && t.length <= 7) { var o1 = od(t, '{{' + s + '}}'); o1.tr2 = TR2[s]; q.push(o1); }
+});
+Object.keys(EXTRA).forEach(function (nm) {
+  var v = VB.filter(function (x) { return x[0] === nm; })[0];
+  EXTRA[nm].forEach(function (sx) {
+    var f1 = fl('{{' + sx.replace(v[1], '___') + '}} (' + v[0] + ')', [v[1]], '{{' + sx + '}}', v[1].charAt(0) + '...'); f1.tr2 = TR2[sx]; q.push(f1);
+    var tk = sx.split(' '); if (tk.length >= 3 && tk.length <= 7) { var o1 = od(tk, '{{' + sx + '}}'); o1.tr2 = TR2[sx]; q.push(o1); }
+  });
 });
 q = q.concat([
   mc('شنو هي القاعدة ديال الـ Partizip II مع schwache Verben؟', 'ge + Stamm + t', ['Stamm + en', 'ge + Stamm + en', 'Stamm + ge + t'], '{{machen → ge + mach + t = gemacht}}.'),
