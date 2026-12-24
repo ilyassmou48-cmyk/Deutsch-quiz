@@ -8,7 +8,7 @@ function tbl(head, rows) {
 }
 // [infinitive, Partizip II, tag, Arabic]
 var VB = [
-  ['reisen', 'gereist', '', 'سافر'], ['wandern', 'gewandert', '', 'دار رحلة مشياً / تنزّه'], ['joggen', 'gejoggt', '', 'جرى رياضياً'],
+  ['reisen', 'gereist', '', 'سافر'], ['wandern', 'gewandert', '', 'دار رحلة مشياً / تنزّه'], ['joggen', 'gejoggt', '', 'ركض / جرى رياضياً'],
   ['spazieren', 'spaziert', '-ieren (بلا ge)', 'تمشّى'], ['starten', 'gestartet', '', 'انطلق'],
   ['passieren', 'passiert', '-ieren (بلا ge)', 'وقع / حدث'], ['flüchten', 'geflüchtet', '', 'هرب']
 ];
@@ -84,6 +84,6 @@ q = q.concat([
   tf('{{Was ist passiert?}} = شنو وقع؟', true, '{{passieren}} = وقع / حدث.'),
   tf('{{Er ist gejoggt.}} جملة صحيحة.', true, '{{sein + Partizip II}}.'),
   mt([['reisen', 'gereist'], ['wandern', 'gewandert'], ['joggen', 'gejoggt'], ['starten', 'gestartet'], ['flüchten', 'geflüchtet']], 'ge + Stamm + t / et.'),
-  mt([['reisen', 'سافر'], ['wandern', 'تنزّه'], ['joggen', 'جرى رياضياً'], ['spazieren', 'تمشّى'], ['flüchten', 'هرب']], 'معاني الأفعال.')
+  mt([['reisen', 'سافر'], ['wandern', 'تنزّه'], ['joggen', 'ركض / جرى رياضياً'], ['spazieren', 'تمشّى'], ['flüchten', 'هرب']], 'معاني الأفعال.')
 ]);
 module.exports = [{ id: 'g-perfekt3', sec: 'Grammatik', title: 'Das Perfekt (Teil 3): schwache Verben mit sein', ar: 'الماضي (Perfekt) · الجزء الثالث', n: NOTE, q: q }];
