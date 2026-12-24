@@ -309,6 +309,23 @@
     });
     return qs;
   }
+  /* ---------- time spent today (counts only while a quiz question screen is open and visible) ---------- */
+  var DAY = store.get('dq-day', { d: '', s: 0 }), dayLast = Date.now(), dayN = 0;
+  function dayKey() { var n = new Date(); return n.getFullYear() + '-' + (n.getMonth() + 1) + '-' + n.getDate(); }
+  function dayFmt(s) { s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p = function (n) { return (n < 10 ? '0' : '') + n; }; return (h ? h + ':' + p(m) : m) + ':' + p(x); }
+  function dayShow() { var el = $('#dayt'); if (el) el.textContent = '🕐 ' + dayFmt(DAY.s); }
+  function daySave() { store.set('dq-day', DAY); }
+  function dayRoll() { var k = dayKey(); if (DAY.d !== k) { DAY = { d: k, s: 0 }; daySave(); } }
+  function dayTick() {
+    var now = Date.now(), dt = Math.min((now - dayLast) / 1000, 5); dayLast = now;
+    dayRoll();
+    if (document.hidden || !S || S.i >= S.qs.length) { dayShow(); return; }
+    DAY.s += dt; dayShow(); if (++dayN % 10 === 0) daySave();
+  }
+  (function () { var d = document.createElement('div'); d.id = 'dayt'; d.className = 'dayt'; d.title = 'وقت اليوم'; d.setAttribute('dir', 'ltr'); document.body.appendChild(d); })();
+  dayRoll(); dayShow(); setInterval(dayTick, 1000);
+  document.addEventListener('visibilitychange', function () { dayLast = Date.now(); if (document.hidden) daySave(); });
+  window.addEventListener('pagehide', daySave);
   /* ---------- resume an unfinished session after a reload (within 30 min) ---------- */
   var SESS_MAX = 30 * 60 * 1000;
   function sessSave() {
@@ -353,7 +370,7 @@
   function quiz() {
     app.innerHTML = '<div class="qtop"><button class="btn ghost sm" type="button" data-act="home">← الرئيسية</button>' +
       '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + S.qs.length + '" aria-valuenow="0"><span id="bar"></span></div>' +
-      '<div class="stat"><span id="tmr" class="tmr"' + (settings.timer ? '' : ' hidden') + '></span><span id="cnt"></span><span id="scr"></span></div></div><article class="card" id="qcard"></article>';
+      '<div class="stat"><span id="tmr" class="tmr' + '"' + (settings.timer ? '' : ' hidden') + '></span><span id="cnt"></span><span id="scr"></span></div></div><article class="card" id="qcard"></article>';
     show();
   }
   function counters() {
@@ -370,7 +387,7 @@
     card.className = 'card sec-' + SECC[tp.sec];
     card.innerHTML = '<div class="crumb"><span class="sec">' + tp.sec + (S.exam ? ' · امتحان' : '') + '</span><span class="tp">' + esc(tp.title) + (bank[q.id] && !S.exam ? ' <span class="rev">🔁 مراجعة</span>' : '') + '</span><span class="arg">' + esc(tp.ar) + '</span></div>' +
       '<div id="qb"></div><div id="fb" aria-live="polite"></div><div id="nav"></div>';
-    counters(); startTimer(); sessSave();
+    counters(); startTimer(); sessSave(); dayShow();
     R[q.t](q, $('#qb'));
   }
   function settle(q, ok, ans) {
