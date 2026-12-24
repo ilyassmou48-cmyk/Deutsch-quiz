@@ -8,9 +8,9 @@ function tbl(head, rows) {
 }
 // [infinitive, Partizip II, tag, Arabic]
 var VB = [
-  ['reisen', 'gereist', '', 'سافر'], ['wandern', 'gewandert', '', 'دار رحلة مشياً / تنزّه'], ['joggen', 'gejoggt', '', 'يركض / جرى رياضياً'],
-  ['spazieren', 'spaziert', '-ieren (بلا ge)', 'تمشّى'], ['starten', 'gestartet', '', 'انطلق'],
-  ['passieren', 'passiert', '-ieren (بلا ge)', 'وقع / حدث'], ['flüchten', 'geflüchtet', '', 'هرب']
+  ['reisen', 'gereist', '', 'يسافر'], ['wandern', 'gewandert', '', 'يتنزّه / يدير رحلة مشياً'], ['joggen', 'gejoggt', '', 'يركض / يجري رياضياً'],
+  ['spazieren', 'spaziert', '-ieren (بلا ge)', 'يتمشّى'], ['starten', 'gestartet', '', 'ينطلق'],
+  ['passieren', 'passiert', '-ieren (بلا ge)', 'يقع / يحدث'], ['flüchten', 'geflüchtet', '', 'يهرب']
 ];
 // verb, sentence, translation
 var S = [
@@ -62,7 +62,7 @@ function wrongs(inf, pp, k) {
 VB.forEach(function (v, i) {
   var m1 = mc('شنو هو الـ Partizip II ديال {{' + v[0] + '}}؟', v[1], wrongs(v[0], v[1], i), '{{' + v[0] + ' → ist ' + v[1] + '}}' + (v[2] ? ' (' + v[2] + ')' : '') + '.'); m1.tr2 = v[3] + ' ({{' + v[0] + '}})'; q.push(m1);
   var f0 = fl('{{' + v[0] + '}} → Partizip II: ___', [v[1]], '{{' + v[0] + ' → ' + v[1] + '}}.', v[1].charAt(0) + '...'); f0.tr2 = v[3] + ' ({{' + v[0] + '}})'; q.push(f0);
-  var m2 = mc('شنو معنى {{' + v[0] + '}}؟', v[3], ['كل', 'كتب', 'شرب'].slice(0, 3), '{{' + v[0] + '}} = ' + v[3] + '.'); q.push(m2);
+  var m2 = mc('شنو معنى {{' + v[0] + '}}؟', v[3], ['يأكل', 'يكتب', 'يشرب'].slice(0, 3), '{{' + v[0] + '}} = ' + v[3] + '.'); q.push(m2);
 });
 var AUX = { bin: ['habe', 'ist', 'hat'], bist: ['hast', 'bin', 'ist'], ist: ['hat', 'bin', 'sind'], sind: ['haben', 'ist', 'seid'], seid: ['habt', 'sind', 'bist'] };
 S.forEach(function (s) {
@@ -84,6 +84,6 @@ q = q.concat([
   tf('{{Was ist passiert?}} = شنو وقع؟', true, '{{passieren}} = وقع / حدث.'),
   tf('{{Er ist gejoggt.}} جملة صحيحة.', true, '{{sein + Partizip II}}.'),
   mt([['reisen', 'gereist'], ['wandern', 'gewandert'], ['joggen', 'gejoggt'], ['starten', 'gestartet'], ['flüchten', 'geflüchtet']], 'ge + Stamm + t / et.'),
-  mt([['reisen', 'سافر'], ['wandern', 'تنزّه'], ['joggen', 'يركض / جرى رياضياً'], ['spazieren', 'تمشّى'], ['flüchten', 'هرب']], 'معاني الأفعال.')
+  mt([['reisen', 'يسافر'], ['wandern', 'يتنزّه'], ['joggen', 'يركض / يجري رياضياً'], ['spazieren', 'يتمشّى'], ['flüchten', 'يهرب']], 'معاني الأفعال.')
 ]);
 module.exports = [{ id: 'g-perfekt3', sec: 'Grammatik', title: 'Das Perfekt (Teil 3): schwache Verben mit sein', ar: 'الماضي (Perfekt) · الجزء الثالث', n: NOTE, q: q }];
