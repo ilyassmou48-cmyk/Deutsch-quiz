@@ -36,7 +36,7 @@ qt = qt.concat([
 ]);
 
 /* ---------- 2. Imperativ ---------- */
-var IMP = [['lernen', 'lern', 'lernt', 'lernen Sie'], ['arbeiten', 'arbeite', 'arbeitet', 'arbeiten Sie'], ['einkaufen', 'kauf ein', 'kauft ein', 'kaufen Sie ein'], ['fahren', 'fahr', 'fahrt', 'fahren Sie'], ['haben', 'hab', 'habt', 'haben Sie'], ['sein', 'sei', 'seid', 'seien Sie']];
+var IMP = [['lernen', 'lern', 'lernt', 'lernen Sie'], ['arbeiten', 'arbeite', 'arbeitet', 'arbeiten Sie'], ['einkaufen', 'kauf ein', 'kauft ein', 'kaufen Sie ein'], ['fahren', 'fahr', 'fahrt', 'fahren Sie'], ['haben', 'hab', 'habt', 'haben Sie'], ['sein', 'sei', 'seid', 'seien Sie'], ['essen', 'iss', 'esst', 'essen Sie'], ['trinken', 'trink', 'trinkt', 'trinken Sie'], ['aufstehen', 'steh auf', 'steht auf', 'stehen Sie auf']];
 var NI = fm('<p dir="rtl"><bdi class="de" dir="ltr"><b>Imperativ</b></bdi></p>' + tbl(['', 'du', 'ihr', 'Sie'], IMP) +
   '<p dir="rtl"><b>ملاحظة:</b> فـ {{Imperativ}} كنحيدو {{st}} ديال {{du}}، وكنحيدو الأوملاوت ({{ä}})، وكنحيدو حتى الضمير {{ihr}} و {{du}}.</p>' +
   '<p dir="rtl">بمعنى إلا بغينا نقولو لشي حد "كون هادئ"، ما كنقولوش:<br><bdi class="de" dir="ltr">du sei ruhig</bdi> ❌<br>ولكن كنقولو:<br><bdi class="de" dir="ltr">Sei ruhig</bdi> ✅</p>' +
@@ -98,6 +98,18 @@ qi = qi.concat([
   od(['Steht', 'früh', 'auf!'], '{{aufstehen → steht ... auf}} (بلا {{bitte}} مع {{ihr}}).'),
   tf('{{Steh auf früh!}} جملة صحيحة.', false, '{{Steh früh auf!}} (الـ Präfix فـ الآخر).'),
   tf('{{Seien bitte Sie ruhig!}} جملة صحيحة.', false, '{{Seien Sie bitte ruhig!}} ({{bitte}} من بعد {{Sie}}).'),
+  od(['Iss', 'Gemüse!'], '{{essen → iss}} ({{du}}).'),
+  od(['Esst', 'Obst!'], '{{essen → esst}} ({{ihr}}).'),
+  od(['Essen', 'Sie', 'bitte', 'Fisch!'], '{{Imperativ + Sie + bitte + ...}}.'),
+  od(['Trink', 'Wasser!'], '{{trinken → trink}} ({{du}}).'),
+  od(['Trinkt', 'Tee!'], '{{trinken → trinkt}} ({{ihr}}).'),
+  od(['Trinken', 'Sie', 'bitte', 'Kaffee!'], '{{Imperativ + Sie + bitte + ...}}.'),
+  od(['Steht', 'um', 'sieben', 'Uhr', 'auf!'], '{{aufstehen → steht ... auf}} ({{ihr}}).'),
+  tf('{{Iss Gemüse!}} جملة صحيحة.', true, '{{essen → iss}} ({{du}}).'),
+  tf('{{Esse Gemüse!}} هو Imperativ ديال {{essen}} ({{du}}).', false, '{{iss}} (كيتبدل {{e → i}}).'),
+  tf('{{Trink Wasser!}} جملة صحيحة.', true, '{{trinken → trink}} ({{du}}).'),
+  mc('شنو هو {{Imperativ}} ديال {{essen}} ({{du}})؟', 'iss', ['esse', 'isst', 'essen'], '{{iss}}.'),
+  mc('شنو هو {{Imperativ}} ديال {{trinken}} ({{ihr}})؟', 'trinkt', ['trink', 'trinken', 'trinke'], '{{trinkt}}.'),
   od(['Kauft', 'Brot', 'ein!'], '{{ihr kauft … ein}}.'),
   od(['Seien', 'Sie', 'ruhig!'], '{{sein → seien Sie}}.')
 ]);
