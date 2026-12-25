@@ -269,11 +269,15 @@ function tp(id, title, ar, es, extra, o) {
 }
 var __A = tp('v-ausdruecke', 'Alltag & Höflichkeit', 'عبارات يومية ومجاملات', ausdr, ausdrX, { match: 4 });
 // 21 Dec: Versprochen added without touching the generated questions (ids stay stable)
-__A.n = table(ausdr.concat(parse(['Versprochen|وعد'])));
+__A.n = table(ausdr.concat(parse(['Versprochen|وعد', 'Hab einen schönen Tag|نهارك مبروك'])));
 __A.q = __A.q.concat([
   mc('شنو معنى {{Versprochen!}}؟', 'وعد', ['شكرا', 'مع السلامة', 'ما عندي فكرة'], '{{Versprochen}} = وعد (من {{versprechen}}).'),
   mc('شنو كنقول بالألمانية ملي نوعد شي واحد؟', 'Versprochen!', ['Keine Ahnung!', 'Gleichfalls!', 'Kein Problem!'], '{{Versprochen!}} = وعد!'),
-  fl('وعد = ___', ['Versprochen'], '{{Versprochen}} = وعد.', 'V...')
+  fl('وعد = ___', ['Versprochen'], '{{Versprochen}} = وعد.', 'V...'),
+  mc('شنو معنى {{Hab einen schönen Tag!}}؟', 'نهارك مبروك', ['صباح الخير', 'تصبح على خير', 'بالتوفيق'], '{{Hab einen schönen Tag!}} = نهارك مبروك.'),
+  mc('شنو كنقول بالألمانية لشي واحد باش نتمنى ليه نهار مبروك؟', 'Hab einen schönen Tag!', ['Gute Nacht!', 'Guten Morgen!', 'Bis später!'], '{{Hab einen schönen Tag!}} = نهارك مبروك (have a good day).'),
+  fl('نهارك مبروك = Hab einen ___ Tag!', ['schönen'], '{{Hab einen schönen Tag!}}.', 's...'),
+  od(['Hab', 'einen', 'schönen', 'Tag!'], '{{Hab einen schönen Tag!}} = نهارك مبروك.')
 ]);
 seed = 134406283; // keep the PRNG state of the following topics unchanged (stable question ids)
 module.exports = [

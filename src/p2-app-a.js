@@ -150,7 +150,7 @@
     var done = Object.keys(ach).length;
     app.innerHTML =
       '<header class="top"><span class="kicker">Deutsch</span><h1>Das große <span class="swipe">Quiz</span></h1><p class="sub">اختار المستوى باش تبدا' + (cloud ? ' · ☁️ التقدم ديالك محفوظ' : '') + '</p></header>' +
-      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 24 دجنبر 2026 (زدنا أسماء جديدة فـ Artikel-Training)</div></div>' +
+      '<div class="fnote" style="margin:0 auto 16px;grid-column:1/-1;width:100%;box-sizing:border-box">💬 الكويز كيتحسن بمساعدتكم. إيلا لقيتو شي غلط ولا شي حاجة ما مفهوماش، قولو لينا فين، ومرحبا بتصحيحكم<div style="margin-top:6px;font-size:12px;opacity:.75">' + (newSeen !== NEWID ? '<span class="newb">🆕 جديد</span> ' : '') + '🕒 آخر تحديث: 24 دجنبر 2026 (زدنا عبارة جديدة فـ Alltag & Höflichkeit)</div></div>' +
       '<button class="lvl" type="button" data-act="a1"><span class="lv-h"><span class="lv-t">A1</span><span class="lv-s">المستوى الأول</span></span>' +
       '<span class="de lv-p">Grammatik · Lektionen · Vokabular</span>' +
       '<span class="sub">' + DB.questions.length + ' سؤال · ' + tps.length + ' موضوع</span>' +

@@ -36,13 +36,13 @@ qt = qt.concat([
 ]);
 
 /* ---------- 2. Imperativ ---------- */
-var IMP = [['lernen', 'lern', 'lernt', 'lernen'], ['arbeiten', 'arbeite', 'arbeitet', 'arbeiten'], ['einkaufen', 'kauf ein', 'kauft ein', 'kaufen ein'], ['fahren', 'fahr', 'fahrt', 'fahren'], ['haben', 'hab', 'habt', 'haben'], ['sein', 'sei', 'seid', 'seien']];
+var IMP = [['lernen', 'lern', 'lernt', 'lernen Sie'], ['arbeiten', 'arbeite', 'arbeitet', 'arbeiten Sie'], ['einkaufen', 'kauf ein', 'kauft ein', 'kaufen Sie ein'], ['fahren', 'fahr', 'fahrt', 'fahren Sie'], ['haben', 'hab', 'habt', 'haben Sie'], ['sein', 'sei', 'seid', 'seien Sie']];
 var NI = fm('<p dir="rtl"><bdi class="de" dir="ltr"><b>Imperativ</b></bdi></p>' + tbl(['', 'du', 'ihr', 'Sie'], IMP) +
   '<p dir="rtl"><b>ملاحظة:</b> فـ {{Imperativ}} كنحيدو {{st}} ديال {{du}}، وكنحيدو الأوملاوت ({{ä}})، وكنحيدو حتى الضمير {{ihr}} و {{du}}.</p>' +
   '<p dir="rtl">بمعنى إلا بغينا نقولو لشي حد "كون هادئ"، ما كنقولوش:<br><bdi class="de" dir="ltr">du sei ruhig</bdi> ❌<br>ولكن كنقولو:<br><bdi class="de" dir="ltr">Sei ruhig</bdi> ✅</p>' +
   '<p dir="rtl"><b>bitte (من فضلك):</b> كنستعملوها غالبا غير مع {{Sie}} (الاحترام). القاعدة هي:</p>' +
   '<p dir="ltr" style="text-align:right"><bdi class="de"><b>Imperativ + Sie + bitte + Rest</b></bdi></p>' +
-  '<p dir="ltr" style="text-align:right"><bdi class="de"><b>Seien Sie bitte ruhig!</b></bdi> ✅<br><bdi class="de">Lernen Sie bitte Deutsch!</bdi> ✅<br><bdi class="de">Kaufen Sie bitte Brot ein!</bdi> ✅</p>' +
+  '<p dir="ltr" style="text-align:right"><bdi class="de"><b>Seien Sie bitte ruhig!</b></bdi> ✅<br><bdi class="de">Lernen Sie bitte Deutsch!</bdi> ✅<br><bdi class="de">Kaufen Sie bitte im Supermarkt ein!</bdi> ✅</p><p dir="rtl" style="margin-top:0">(Kaufen Sie bitte im Supermarkt ein = تقدى عافاك فالسوبرمارشي)</p>' +
   '<p dir="rtl">ومع {{du}} و {{ihr}} كنقولو بلا {{bitte}}:</p>' +
   '<p dir="rtl"><b>du:</b></p>' +
   '<p dir="ltr" style="text-align:right"><bdi class="de">Sei ruhig!</bdi> ✅<br><bdi class="de">Lern Deutsch!</bdi> ✅</p>' +
@@ -51,7 +51,7 @@ var NI = fm('<p dir="rtl"><bdi class="de" dir="ltr"><b>Imperativ</b></bdi></p>' 
   '<p dir="rtl">إلا زدنا {{bitte}} مع {{du}} ولا {{ihr}} فهادشي ماشي قاعدة.</p>' +
   '<p dir="rtl"><b>الأفعال trennbar (بحال {{einkaufen}}):</b> {{ein}} ما كتجيش مباشرة بعد الفعل، كتمشي فـ <b>آخر الجملة</b>. القاعدة:</p>' +
   '<p dir="ltr" style="text-align:right"><bdi class="de"><b>Verb + Rest + Präfix</b></bdi></p>' +
-  tbl(['', 'Imperativ', 'مثال'], [['du', 'kauf ... <b>ein</b>', 'Kauf Brot <b>ein</b>!'], ['ihr', 'kauft ... <b>ein</b>', 'Kauft Brot <b>ein</b>!'], ['Sie', 'kaufen Sie ... <b>ein</b>', 'Kaufen Sie Brot <b>ein</b>!'], ['Sie + bitte', 'kaufen Sie bitte ... <b>ein</b>', 'Kaufen Sie bitte Brot <b>ein</b>!']]) +
+  tbl(['', 'Imperativ', 'مثال'], [['du', 'kauf ... <b>ein</b>', 'Kauf Brot <b>ein</b>!'], ['ihr', 'kauft ... <b>ein</b>', 'Kauft Brot <b>ein</b>!'], ['Sie', 'kaufen Sie ... <b>ein</b>', 'Kaufen Sie Brot <b>ein</b>!']]) +
   '<p dir="rtl">ونفس الشي مع باقي الأفعال trennbar، الصيغة العامة:</p>' +
   '<p dir="ltr" style="text-align:right"><bdi class="de"><b>Imperativ + Sie + bitte + Rest + Präfix</b></bdi></p>');
 var qi = [];
@@ -62,7 +62,8 @@ IMP.forEach(function (r, i) {
     IMP.forEach(function (o, j) { [1, 2, 3].forEach(function (k) { if (o[k] !== r[c] && opts.indexOf(o[k]) < 0 && (j + k + i + c) % 3 === 0) opts.push(o[k]); }); });
     var wrong = IMP.map(function (o) { return o[c]; }).filter(function (x) { return x !== r[c]; });
     qi.push(mc('{{Imperativ}} ({{' + COL[c - 1] + '}}) ديال {{' + r[0] + '}}؟', r[c], wrong.slice(0, 3), '{{' + r[0] + ' → ' + COL[c - 1] + ': ' + r[c] + '}}.'));
-    qi.push(fl('{{' + r[0] + '}} → Imperativ ({{' + COL[c - 1] + '}}): ___', [r[c]], '{{' + r[0] + ' → ' + COL[c - 1] + ': ' + r[c] + '}}.', r[c].charAt(0) + '...'));
+    if (c === 3) qi.push(fl('{{' + r[0] + '}} → Imperativ ({{Sie}}): ___', [r[c], r[c].replace(' Sie', ' Sie bitte')], '{{' + r[0] + ' → Sie: ' + r[c] + '}}.', r[c].charAt(0) + '...'));
+    else qi.push(fl('{{' + r[0] + '}} → Imperativ ({{' + COL[c - 1] + '}}): ___', [r[c]], '{{' + r[0] + ' → ' + COL[c - 1] + ': ' + r[c] + '}}.', r[c].charAt(0) + '...'));
   }
 });
 qi = qi.concat([
@@ -80,11 +81,11 @@ qi = qi.concat([
   tf('{{Seien Sie!}} هو Imperativ ديال {{Sie}} من {{sein}}.', true, '{{seien}}.'),
   mt([['lernen (du)', 'lern'], ['arbeiten (du)', 'arbeite'], ['einkaufen (du)', 'kauf ein'], ['fahren (du)', 'fahr'], ['haben (du)', 'hab']], 'Imperativ ديال {{du}}.'),
   mt([['lernen (ihr)', 'lernt'], ['arbeiten (ihr)', 'arbeitet'], ['einkaufen (ihr)', 'kauft ein'], ['fahren (ihr)', 'fahrt'], ['sein (ihr)', 'seid']], 'Imperativ ديال {{ihr}}.'),
-  mt([['lernen (Sie)', 'lernen'], ['einkaufen (Sie)', 'kaufen ein'], ['haben (Sie)', 'haben'], ['sein (Sie)', 'seien']], 'Imperativ ديال {{Sie}}.'),
+  mt([['lernen (Sie)', 'lernen Sie'], ['einkaufen (Sie)', 'kaufen Sie ein'], ['haben (Sie)', 'haben Sie'], ['sein (Sie)', 'seien Sie']], 'Imperativ ديال {{Sie}}.'),
   od(['Lernen', 'Sie', 'bitte', 'Deutsch!'], '{{Imperativ + Sie + bitte + ...}}.'),
   od(['Kauf', 'Brot', 'ein!'], '{{einkaufen → kauf … ein}}.'),
   od(['Seien', 'Sie', 'bitte', 'ruhig!'], '{{Seien Sie bitte ruhig!}}'),
-  od(['Kaufen', 'Sie', 'bitte', 'Brot', 'ein!'], '{{Imperativ + Sie + bitte + ...}}.'),
+  od(['Kaufen', 'Sie', 'bitte', 'im', 'Supermarkt', 'ein!'], '{{Imperativ + Sie + bitte + ...}}.'),
   mc('كيفاش كنقولو بأدب لـ {{Sie}}: "كون هادئ، من فضلك"؟', 'Seien Sie bitte ruhig!', ['Seien bitte Sie ruhig!', 'Sei Sie bitte ruhig!', 'Bitte seien ruhig Sie!'], '{{Imperativ + Sie + bitte + ...}}.'),
   tf('{{bitte}} كتجي فـ {{Imperativ}} غالبا مع {{Sie}} (الاحترام).', true, '{{Seien Sie bitte ruhig!}}'),
   mc('فين كيمشي {{ein}} فـ {{Imperativ}} ديال {{einkaufen}} ملي كاين الباقي (Brot)؟', 'فـ آخر الجملة', ['مباشرة بعد الفعل', 'قبل الفعل', 'بعد bitte مباشرة'], '{{Kauf Brot ein!}}'),
