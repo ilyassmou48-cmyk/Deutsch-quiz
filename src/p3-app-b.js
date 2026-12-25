@@ -164,7 +164,7 @@
     app.innerHTML = '<div class="qtop" style="grid-template-columns:1fr"><div class="meter"><span style="width:100%"></span></div></div><article class="card"><div class="score">' + S.score + '<small> / ' + n + '</small></div><p class="msg">' + (S.exam ? '📝 امتحان · ' : '') + p + '% · ' + msg + '</p>' +
       tstat + memo + achs + stars + '<div class="pt">' + per + '</div>' + miss +
       '<div class="row">' + (S.wrong.length ? '<button class="btn" type="button" data-act="wrongs">عاود غير الغلطات</button>' : '') +
-      '<button class="btn ' + (S.wrong.length ? 'ghost' : '') + '" type="button" data-act="again">عاود بأسئلة جداد</button><button class="btn ghost" type="button" data-act="home">الرئيسية</button></div></article>';
+      '<button class="btn ' + (S.wrong.length ? 'ghost' : '') + '" type="button" data-act="again">عاود بأسئلة جداد</button><button class="btn ghost" type="button" data-act="home">الرئيسية</button>' + (TP[S.label] ? '<button class="btn ghost" type="button" data-act="backlist">↩ رجع للدروس</button>' : '') + '</div></article>';
     window.scrollTo(0, 0);
   }
 

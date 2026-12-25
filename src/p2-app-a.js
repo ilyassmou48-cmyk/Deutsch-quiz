@@ -226,6 +226,14 @@
         '<span class="fm">' + tps.length + ' مواضيع · ' + n + ' سؤال</span><span class="fa" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>' + (open ? '<input class="srch ssrch" id="ssrch" data-sec="' + sec + '" type="search" placeholder="🔎 قلّب فدروس ' + sec + ' (مثلا: ' + SSEX[sec] + ')" value="' + esc(secTerm[sec]) + '" autocomplete="off" aria-label="بحث فـ ' + sec + '"><div id="sres">' + secSearchHTML(sec) + '</div>' : '') + '</div>';
     }).join('');
   }
+  function focusTopic(id) {
+    var t = TP[id]; if (!t || !$('#tl')) return;
+    curSec = t.sec; $('#tl').innerHTML = listHTML();
+    var bt = $('#tl').querySelector('[data-act="topic"][data-id="' + id + '"]'); if (!bt) return;
+    var row = bt.closest('.trow'); if (!row) return;
+    row.scrollIntoView({ block: 'center' }); row.classList.add('tflash');
+    setTimeout(function () { row.classList.remove('tflash'); }, 2500);
+  }
   function home() {
     view = 'a1'; S = null; stopTimer();
     var nb = nBank(), total = DB.questions.length, counts = [20, 50, 100, 'all'];
@@ -251,6 +259,7 @@
     var b = e.target.closest('[data-act]'); if (!b || !DB) return;
     var a = b.dataset.act, y;
     if (a === 'a1' || a === 'home') { sessClear(); newSeen = NEWID; store.set('dq-newseen', NEWID); home(); }
+    else if (a === 'backlist') { var bid = S && TP[S.label] ? S.label : null; sessClear(); newSeen = NEWID; store.set('dq-newseen', NEWID); home(); if (bid) focusTopic(bid); }
     else if (a === 'levels') levels();
     else if (a === 'count') { settings.count = b.dataset.n === 'all' ? 'all' : +b.dataset.n; saveAll(); y = window.pageYOffset; home(); window.scrollTo(0, y); }
     else if (a === 'fold') { curSec = curSec === b.dataset.sec ? null : b.dataset.sec; $('#tl').innerHTML = listHTML(); var fb = $('#tl').querySelector('.fold[data-sec="' + b.dataset.sec + '"]'); if (fb && curSec) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
@@ -368,7 +377,7 @@
     quiz(); window.scrollTo(0, 0);
   }
   function quiz() {
-    app.innerHTML = '<div class="qtop"><button class="btn ghost sm" type="button" data-act="home">← الرئيسية</button>' +
+    app.innerHTML = '<div class="qtop"><button class="btn ghost sm" type="button" data-act="backlist">← الرئيسية</button>' +
       '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + S.qs.length + '" aria-valuenow="0"><span id="bar"></span></div>' +
       '<div class="stat"><span id="tmr" class="tmr' + '"' + (settings.timer ? '' : ' hidden') + '></span><span id="cnt"></span><span id="scr"></span></div></div><article class="card" id="qcard"></article>';
     show();

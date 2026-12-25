@@ -269,6 +269,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
 #dhk-box.on{opacity:1}
 @media(min-width:1000px){#dhk-box{top:12px; right:24px; max-width:520px; font-size:1.35rem; padding:8px 22px; border-radius:16px}}
 .fnote{margin:14px auto 28px;max-width:560px;padding:10px 14px;border:1px dashed rgba(255,255,255,.28);border-radius:12px;font-size:13px;line-height:1.7;text-align:center;color:rgba(255,255,255,.72);background:rgba(20,16,40,.45);backdrop-filter:blur(4px)}
+.tflash{outline:2px solid var(--accent,#8c8cff);outline-offset:4px;border-radius:12px;animation:tfl 2.5s ease-out}@keyframes tfl{0%,60%{background:rgba(140,140,255,.18)}100%{background:transparent}}
 </style>
 <div class="bg" aria-hidden="true"></div>
 
@@ -499,6 +500,14 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
         '<span class="fm">' + tps.length + ' مواضيع · ' + n + ' سؤال</span><span class="fa" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>' + (open ? '<input class="srch ssrch" id="ssrch" data-sec="' + sec + '" type="search" placeholder="🔎 قلّب فدروس ' + sec + ' (مثلا: ' + SSEX[sec] + ')" value="' + esc(secTerm[sec]) + '" autocomplete="off" aria-label="بحث فـ ' + sec + '"><div id="sres">' + secSearchHTML(sec) + '</div>' : '') + '</div>';
     }).join('');
   }
+  function focusTopic(id) {
+    var t = TP[id]; if (!t || !$('#tl')) return;
+    curSec = t.sec; $('#tl').innerHTML = listHTML();
+    var bt = $('#tl').querySelector('[data-act="topic"][data-id="' + id + '"]'); if (!bt) return;
+    var row = bt.closest('.trow'); if (!row) return;
+    row.scrollIntoView({ block: 'center' }); row.classList.add('tflash');
+    setTimeout(function () { row.classList.remove('tflash'); }, 2500);
+  }
   function home() {
     view = 'a1'; S = null; stopTimer();
     var nb = nBank(), total = DB.questions.length, counts = [20, 50, 100, 'all'];
@@ -524,6 +533,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     var b = e.target.closest('[data-act]'); if (!b || !DB) return;
     var a = b.dataset.act, y;
     if (a === 'a1' || a === 'home') { sessClear(); newSeen = NEWID; store.set('dq-newseen', NEWID); home(); }
+    else if (a === 'backlist') { var bid = S && TP[S.label] ? S.label : null; sessClear(); newSeen = NEWID; store.set('dq-newseen', NEWID); home(); if (bid) focusTopic(bid); }
     else if (a === 'levels') levels();
     else if (a === 'count') { settings.count = b.dataset.n === 'all' ? 'all' : +b.dataset.n; saveAll(); y = window.pageYOffset; home(); window.scrollTo(0, y); }
     else if (a === 'fold') { curSec = curSec === b.dataset.sec ? null : b.dataset.sec; $('#tl').innerHTML = listHTML(); var fb = $('#tl').querySelector('.fold[data-sec="' + b.dataset.sec + '"]'); if (fb && curSec) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
@@ -641,7 +651,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     quiz(); window.scrollTo(0, 0);
   }
   function quiz() {
-    app.innerHTML = '<div class="qtop"><button class="btn ghost sm" type="button" data-act="home">← الرئيسية</button>' +
+    app.innerHTML = '<div class="qtop"><button class="btn ghost sm" type="button" data-act="backlist">← الرئيسية</button>' +
       '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + S.qs.length + '" aria-valuenow="0"><span id="bar"></span></div>' +
       '<div class="stat"><span id="tmr" class="tmr' + '"' + (settings.timer ? '' : ' hidden') + '></span><span id="cnt"></span><span id="scr"></span></div></div><article class="card" id="qcard"></article>';
     show();
@@ -872,7 +882,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     app.innerHTML = '<div class="qtop" style="grid-template-columns:1fr"><div class="meter"><span style="width:100%"></span></div></div><article class="card"><div class="score">' + S.score + '<small> / ' + n + '</small></div><p class="msg">' + (S.exam ? '📝 امتحان · ' : '') + p + '% · ' + msg + '</p>' +
       tstat + memo + achs + stars + '<div class="pt">' + per + '</div>' + miss +
       '<div class="row">' + (S.wrong.length ? '<button class="btn" type="button" data-act="wrongs">عاود غير الغلطات</button>' : '') +
-      '<button class="btn ' + (S.wrong.length ? 'ghost' : '') + '" type="button" data-act="again">عاود بأسئلة جداد</button><button class="btn ghost" type="button" data-act="home">الرئيسية</button></div></article>';
+      '<button class="btn ' + (S.wrong.length ? 'ghost' : '') + '" type="button" data-act="again">عاود بأسئلة جداد</button><button class="btn ghost" type="button" data-act="home">الرئيسية</button>' + (TP[S.label] ? '<button class="btn ghost" type="button" data-act="backlist">↩ رجع للدروس</button>' : '') + '</div></article>';
     window.scrollTo(0, 0);
   }
 
@@ -931,7 +941,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
 </script>
 
 <script>(function () {
-  var MY = '5454416d7c9b', shown = false;
+  var MY = '1ead2b206b88', shown = false;
   function bar() {
     if (shown) return; shown = true;
     var d = document.createElement('div');
