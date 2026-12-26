@@ -188,6 +188,43 @@
     new MutationObserver(function () { if (!q) { q = true; window.requestAnimationFrame(fix); } }).observe(app, { childList: true, subtree: true });
   })();
 
+  /* لوحة المفاتيح (PC): أسهم للتنقل، Enter للتأكيد، Backspace للتراجع */
+  document.addEventListener('keydown', function (e) {
+    if (!S || !$('#qb') || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, k = e.key;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    var nx = $('#next');
+    if (S.done) {
+      if ((k === 'Enter' || k === ' ') && nx && document.activeElement !== nx) { e.preventDefault(); nx.click(); }
+      return;
+    }
+    var qb = $('#qb');
+    var cands = [].slice.call(qb.querySelectorAll('.opt,.chip:not(.fixed),.mb,#chk,#clr')).filter(function (b) { return !b.disabled && !b.classList.contains('ok') && b.offsetParent !== null; });
+    var cur = document.activeElement && cands.indexOf(document.activeElement) >= 0 ? document.activeElement : null;
+    if (k === 'Backspace') {
+      var ch = qb.querySelectorAll('#line button.chip'); if (ch.length) { e.preventDefault(); ch[ch.length - 1].click(); }
+      return;
+    }
+    if (k === 'Enter') {
+      if (cur) return;
+      var ck = $('#chk'); if (ck && !ck.disabled) { e.preventDefault(); ck.click(); }
+      return;
+    }
+    var dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[k];
+    if (!dir || !cands.length) return;
+    e.preventDefault();
+    if (!cur) { cands[0].focus(); return; }
+    var r0 = cur.getBoundingClientRect(), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2, best = null, bs = 1e9;
+    cands.forEach(function (c) {
+      if (c === cur) return;
+      var r = c.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      var main = dir[0] ? dx * dir[0] : dy * dir[1], cross = dir[0] ? Math.abs(dy) : Math.abs(dx);
+      if (main < 4) return;
+      var sc = main + cross * 2.5; if (sc < bs) { bs = sc; best = c; }
+    });
+    if (best) best.focus();
+  });
+
   load();
 })();
 
