@@ -76,7 +76,7 @@ var geschmack = G.vocab(['süß|حلو', 'salzig|مالح', 'bitter|مر', 'saue
 ]);
 
 // ---- Gewichte und Maßeinheiten ----
-var cont = [['die Flasche', 'قرعة', 'Wasser'], ['die Kiste', 'صندوق', 'Wasser'], ['die Packung', 'باكية', 'Kaffee'], ['die Dose', 'علبة', 'Cola'], ['das Stück', 'قطعة', 'Kuchen'], ['der Becher', 'كوب', 'Tee'], ['das Glas', 'قرعازة', 'Honig']];
+var cont = [['die Flasche', 'قرعة', 'Wasser'], ['die Kiste', 'صندوق', 'Wasser'], ['die Packung', 'باكية', 'Kaffee'], ['die Dose', 'علبة', 'Cola'], ['das Stück', 'قطعة', 'Kuchen'], ['der Becher', 'كوب', 'Tee'], ['das Glas', 'قرعة ديال الزاج', 'Honig']];
 var gewichte = G.vocab(['die Flasche|القرعة', 'die Kiste|الصندوق', 'die Packung|الباكية', 'die Dose|العلبة (canette)', 'das Stück|القطعة', 'der Becher|الكوب', 'das Glas|قرعة زاج'], { dar: 4, rev: 3, art: 3, match: 1 });
 cont.forEach(function (c) {
   var art1 = c[0].split(' ')[0], noun = c[0].split(' ')[1];
