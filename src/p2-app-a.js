@@ -335,8 +335,8 @@
   dayRoll(); dayShow(); setInterval(dayTick, 1000);
   document.addEventListener('visibilitychange', function () { dayLast = Date.now(); if (document.hidden) daySave(); });
   window.addEventListener('pagehide', daySave);
-  /* ---------- resume an unfinished session after a reload (within 30 min) ---------- */
-  var SESS_MAX = 30 * 60 * 1000;
+  /* ---------- resume an unfinished session after a reload (within 30 days) ---------- */
+  var SESS_MAX = 30 * 24 * 60 * 60 * 1000;
   function sessSave() {
     if (!S || S.i >= S.qs.length) return;
     var ids = function (a) { return a.map(function (q) { return q.id; }); };

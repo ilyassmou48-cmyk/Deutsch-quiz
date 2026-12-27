@@ -65,7 +65,7 @@ var termin = [
   tf('{{Ja, natürlich.}} جواب إيجابي.', true, 'طبعا = قبول.'),
   tf('{{Das ist keine gute Idee.}} جواب إيجابي.', false, '{{keine gute Idee}} = رفض.'),
   tf('{{Selbstverständlich}} و {{Natürlich}} نفس المعنى.', true, 'الاثنين = طبعا.'),
-  tf('{{Da darf ich nicht.}} = ما مسموحش ليا.', true, '{{dürfen}} = مسموح.'),
+  tf('{{Da darf ich nicht.}} = تما ما مسموحش ليا.', true, '{{dürfen}} = مسموح.'),
   tf('{{Ich habe leider kein Zeit.}} جملة صحيحة.', false, 'الصحيح: {{keine Zeit}} ({{die Zeit}} مؤنث).'),
   fl('Ich kann leider ___. (ما نقدرش)', 'nicht', '{{Ich kann leider nicht.}}', 'nicht'),
   fl('Da ___ ich arbeiten. (خاصني)', 'muss', '{{müssen}}: ich muss.', 'müssen'),
