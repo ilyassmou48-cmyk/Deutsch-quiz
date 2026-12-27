@@ -5,7 +5,7 @@ function fm(x) { return x.replace(/\{\{(.+?)\}\}/g, '<bdi class="de" dir="ltr">$
 // ---- word lists (feed Vokabular + Artikel-Training) ----
 var eA = parse([
   'der Hustensaft|sirop ديال الكحة', 'das Antibiotikum|l\'antibiotique', 'die Salbe|pommade',
-  'die Tablette|comprimé (كنينة)', 'die Filmtablette|comprimé pelliculé (كنينة غليظة)', 'die Zäpfchen|suppositoire (الشميعة)',
+  'die Tablette|comprimé (كنينة)', 'die Filmtablette|comprimé pelliculé (كنينة غليظة)', 'das Zäpfchen|un suppositoire (الشميعة)',
   'die Impfung|التلقيح', 'das Pflaster|sparadrap (pansement adhésif)'
 ]);
 var eB = parse([
@@ -32,7 +32,7 @@ function h(t, ar) { return '<p dir="rtl" style="margin-top:18px"><bdi class="de"
 var T1 = tbl([
   ['<b>der Hustensaft</b>', 'sirop ديال الكحة'], ['<b>das Antibiotikum</b>', 'l\'antibiotique'], ['<b>der Verband</b>', 'le pansement'],
   ['<b>die Salbe</b>', 'pommade'], ['<b>die Tablette</b>', 'comprimé (كنينة)'], ['<b>die Filmtablette</b>', 'comprimé pelliculé (كنينة غليظة)'],
-  ['<b>die Zäpfchen</b>', 'suppositoire (الشميعة)'], ['<b>die Impfung</b>', 'التلقيح'], ['<b>das Pflaster</b>', 'sparadrap']
+  ['<b>das Zäpfchen</b>', 'un suppositoire (الشميعة)'], ['<b>die Impfung</b>', 'التلقيح'], ['<b>das Pflaster</b>', 'sparadrap']
 ], ['Deutsch', 'المعنى']);
 var T2 = tbl([
   ['➜ <b>den Puls</b> messen', 'قياس النبض'], ['➜ <b>den Blutdruck</b> messen', 'قياس ضغط الدم'],
