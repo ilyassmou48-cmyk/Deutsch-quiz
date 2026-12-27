@@ -602,7 +602,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
   function dayTick() {
     var now = Date.now(), dt = Math.min((now - dayLast) / 1000, 5); dayLast = now;
     dayRoll();
-    if (document.hidden) { dayShow(); return; }
+    if (document.hidden || !document.getElementById('qb')) { dayShow(); return; }
     DAY.s += dt; dayShow(); if (++dayN % 10 === 0) daySave();
   }
   (function () { var d = document.createElement('div'); d.id = 'dayt'; d.className = 'dayt'; d.title = 'وقت اليوم'; d.setAttribute('dir', 'ltr'); document.body.appendChild(d); })();
@@ -978,7 +978,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
 </script>
 
 <script>(function () {
-  var MY = 'f424dc66fa06', shown = false;
+  var MY = '6b8a03703afb', shown = false;
   function bar() {
     if (shown) return; shown = true;
     var d = document.createElement('div');

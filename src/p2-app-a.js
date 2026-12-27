@@ -328,7 +328,7 @@
   function dayTick() {
     var now = Date.now(), dt = Math.min((now - dayLast) / 1000, 5); dayLast = now;
     dayRoll();
-    if (document.hidden) { dayShow(); return; }
+    if (document.hidden || !document.getElementById('qb')) { dayShow(); return; }
     DAY.s += dt; dayShow(); if (++dayN % 10 === 0) daySave();
   }
   (function () { var d = document.createElement('div'); d.id = 'dayt'; d.className = 'dayt'; d.title = 'وقت اليوم'; d.setAttribute('dir', 'ltr'); document.body.appendChild(d); })();
