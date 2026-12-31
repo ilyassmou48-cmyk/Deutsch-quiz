@@ -270,6 +270,15 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
 @media(min-width:1000px){#dhk-box{top:12px; right:24px; max-width:520px; font-size:1.35rem; padding:8px 22px; border-radius:16px}}
 .fnote{margin:14px auto 28px;max-width:560px;padding:10px 14px;border:1px dashed rgba(255,255,255,.28);border-radius:12px;font-size:13px;line-height:1.7;text-align:center;color:rgba(255,255,255,.72);background:rgba(20,16,40,.45);backdrop-filter:blur(4px)}
 .tflash{outline:2px solid var(--accent,#8c8cff);outline-offset:4px;border-radius:12px;animation:tfl 2.5s ease-out}@keyframes tfl{0%,60%{background:rgba(140,140,255,.18)}100%{background:transparent}}
+.tdl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tdl li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--line)}
+.tdl li.ok{border-inline-start-color:#34d399;background:rgba(52,211,153,.09)}
+.tdl li.no{border-inline-start-color:#f87171;background:rgba(248,113,113,.11)}
+.tdl .ic{grid-row:1/3;font-weight:800;font-size:1.2rem;align-self:center}
+.tdl li.ok .ic{color:#34d399}.tdl li.no .ic{color:#f87171}
+.tdl .tt{font-size:.78rem;color:var(--soft);direction:ltr;text-align:start}
+.tdl .tq{font-size:.95rem}
+.tok{color:#34d399;font-weight:700}.tno{color:#f87171;font-weight:700}
 </style>
 <div class="bg" aria-hidden="true"></div>
 
@@ -337,6 +346,9 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
   }
   function sn(s) { return String(s).toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  var TODAY = store.get('dq-today', { d: '', r: {} });
+  function todayRoll() { var k = dayKey(); if (!TODAY || TODAY.d !== k) TODAY = { d: k, r: {} }; }
+  function nToday() { todayRoll(); return Object.keys(TODAY.r).length; }
   function nBank() { return Object.keys(bank).length; }
 
   /* ---------- adhkar ticker: 10s visible, 60s hidden, endless loop (setting settings.dhikr) ---------- */
@@ -510,7 +522,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
   }
   function home() {
     view = 'a1'; S = null; stopTimer();
-    var nb = nBank(), total = DB.questions.length, counts = [20, 50, 100, 'all'];
+    var nb = nBank(), nt = nToday(), total = DB.questions.length, counts = [20, 50, 100, 'all'];
     app.innerHTML =
       '<div class="navrow"><button class="btn ghost sm" type="button" data-act="levels">← المستويات</button><span class="lvbadge">A1</span></div>' +
       '<header class="top"><span class="kicker">Deutsch A1 · Val</span><h1>Das große <span class="swipe">Quiz</span></h1>' +
@@ -523,6 +535,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
       '<div class="bigs"><button class="btn full" type="button" data-act="all">الكويز الشامل (كلشي)</button>' +
       '<button class="btn ghost" type="button" data-act="exam">📝 امتحان (20 سؤال)</button>' +
       '<button class="btn ghost' + (nb ? '' : ' dim') + '" type="button" data-act="bank"' + (nb ? '' : ' disabled') + '>🔁 راجع غلطاتي (' + nb + ')</button>' +
+      '<button class="btn ghost' + (nt ? '' : ' dim') + '" type="button" data-act="today"' + (nt ? '' : ' disabled') + '>📅 مراجعة اليوم (' + nt + ')</button>' +
       '<button class="btn ghost" type="button" data-act="ach">🏆 الإنجازات (' + Object.keys(ach).length + '/' + ACH.length + ')</button></div></div>' +
       '<input class="srch" id="srch" type="search" placeholder="🔎 قلّب على موضوع أو كلمة (مثلا: Akkusativ، Banane، mein)" value="' + esc(term) + '" autocomplete="off" aria-label="بحث">' +
       '<div id="tl" class="tl">' + listHTML() + '</div>';
@@ -547,6 +560,8 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     else if (a === 'again') { if (S.label === 'exam') start(DB.questions, 'exam', { exam: true }); else start(S.pool, S.label); }
     else if (a === 'wrongs') { var w = S.wrong.map(function (x) { return x.q; }); start(w, 'wrongs', { whole: true }); }
     else if (a === 'ach') achScreen();
+    else if (a === 'today') todayScreen();
+    else if (a === 'todayall' || a === 'todaywrong') startToday(a === 'todaywrong');
   });
   app.addEventListener('change', function (e) {
     if (e.target.id === 'shuf') { settings.shuffle = e.target.checked; saveAll(); }
@@ -684,6 +699,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
       if (bank[q.id]) { bank[q.id].b++; if (bank[q.id].b >= 3) { delete bank[q.id]; stats.mem++; S.mem++; } }
     } else { S.wrong.push({ q: q, ans: ans }); bank[q.id] = { b: 0 }; }
     var p = S.per[q.tp] || (S.per[q.tp] = { c: 0, n: 0 }); p.n++; if (ok) p.c++;
+    todayRoll(); TODAY.r[q.id] = ok ? 1 : 0; store.set('dq-today', TODAY);
     saveAll();
     var fb = $('#fb'), sp = '';
     if (S.exam) { fb.className = 'fb'; fb.innerHTML = '<strong>تسجّل الجواب ✓</strong>'; }
@@ -709,6 +725,25 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
     })();
   }
 
+  function todayQs() { todayRoll(); var m = {}; DB.questions.forEach(function (q) { m[q.id] = q; }); return Object.keys(TODAY.r).filter(function (id) { return m[id]; }).map(function (id) { return { q: m[id], ok: TODAY.r[id] === 1 }; }); }
+  function todayScreen() {
+    view = 'today';
+    var L = todayQs(), okn = L.filter(function (x) { return x.ok; }).length, no = L.length - okn;
+    app.innerHTML = '<div class="navrow"><button class="btn ghost sm" type="button" data-act="home">← الرئيسية</button><span class="lvbadge">📅</span></div>' +
+      '<header class="top"><h1>مراجعة اليوم</h1><p class="sub">' + L.length + ' سؤال جاوبتي عليهم اليوم · <span class="tok">✓ ' + okn + '</span> · <span class="tno">✗ ' + no + '</span></p></header>' +
+      '<div class="bigs"><button class="btn" type="button" data-act="todayall"' + (L.length ? '' : ' disabled') + '>🔁 راجع كلشي (' + L.length + ')</button>' +
+      '<button class="btn ghost' + (no ? '' : ' dim') + '" type="button" data-act="todaywrong"' + (no ? '' : ' disabled') + '>❌ راجع الغلطات (' + no + ')</button></div>' +
+      '<ul class="tdl">' + L.slice().reverse().map(function (x) {
+        var q = x.q, txt = q.t === 'match' ? 'ربط الكلمات' : q.t === 'ord' ? 'ترتيب الجملة' : plain(q.q);
+        return '<li class="' + (x.ok ? 'ok' : 'no') + '"><span class="ic" aria-label="' + (x.ok ? 'صحيح' : 'غلط') + '">' + (x.ok ? '✓' : '✗') + '</span><span class="tt">' + esc(TP[q.tp].title) + '</span><span class="tq" dir="auto">' + esc(txt) + '</span></li>';
+      }).join('') + '</ul>';
+    window.scrollTo(0, 0);
+  }
+  function startToday(onlyWrong) {
+    var L = todayQs().filter(function (x) { return !onlyWrong || !x.ok; }).map(function (x) { return x.q; });
+    if (!L.length) return;
+    start(L, 'today', { whole: true });
+  }
   function achScreen() {
     view = 'ach';
     app.innerHTML = '<div class="navrow"><button class="btn ghost sm" type="button" data-act="home">← الرئيسية</button><span class="lvbadge">🏆</span></div>' +
@@ -978,7 +1013,7 @@ mark.shl{background:#ffd60a; color:#1a1400; box-shadow:0 0 0 2px #ff9f0a; paddin
 </script>
 
 <script>(function () {
-  var MY = '29b5f05f6212', shown = false;
+  var MY = '36e33f37d859', shown = false;
   function bar() {
     if (shown) return; shown = true;
     var d = document.createElement('div');
