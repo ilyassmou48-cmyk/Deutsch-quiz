@@ -44,7 +44,7 @@ pick('Ihr habt Eltern. Das sind ___ Eltern.', 'eure', ['euer', 'unsere', 'ihre']
 pick('Ihr habt ein Haus. Das ist ___ Haus.', 'euer', ['eure', 'unser', 'ihr'], 'ihr ← euer-، و{{das Haus}} محايد ← **euer**.');
 pick('Frau Meier, ist das ___ Name?', 'Ihr', ['Ihre', 'Dein', 'Mein'], '{{Sie}} الرسمية ← **Ihr**، و{{der Name}} مذكر بلا e.');
 pick('Herr Braun, wo ist ___ Adresse?', 'Ihre', ['Ihr', 'Deine', 'Seine'], '{{Sie}} الرسمية ← **Ihre**، و{{die Adresse}} مؤنثة ← مع e.');
-pick('Das Baby schläft. ___ Mutter ist da.', 'Seine', ['Ihre', 'Meine', 'Deine'], '{{Das Baby}} = {{es}} ← {{sein-}}، و{{die Mutter}} مؤنثة ← **Seine**.');
+pick('Das Baby schläft. Hier ist ___ Mutter.', 'seine', ['ihre', 'meine', 'deine'], '{{Das Baby}} = {{es}} ← {{sein-}}، و{{die Mutter}} مؤنثة ← **seine**.');
 pick('Man liebt ___ Familie.', 'seine', ['ihre', 'deine', 'meine'], '{{man}} ← {{sein-}}، و{{die Familie}} مؤنثة ← **seine**.');
 pick('Anna hat einen Bruder. Das ist ___ Bruder.', 'ihr', ['sein', 'ihre', 'seine'], '{{Anna}} = sie ← ihr-، و{{der Bruder}} مذكر ← **ihr**.');
 pick('Tom hat eine Tasche. Das ist ___ Tasche.', 'seine', ['sein', 'ihre', 'ihr'], '{{Tom}} = er ← sein-، و{{die Tasche}} مؤنثة ← **seine**.');
@@ -57,14 +57,14 @@ q.push(fl('Das ist ___ Schwester. (ich)', 'meine', '{{die Schwester}} مؤنثة
 q.push(fl('Wo ist ___ Handy? (du)', 'dein', '{{das Handy}} محايد ← **dein**.', 'du + das Handy'));
 q.push(fl('Wo ist ___ Tasche? (du)', 'deine', '{{die Tasche}} مؤنثة ← **deine**.', 'du + die Tasche'));
 q.push(fl('Das ist Paul. ___ Hund heißt Rex. (er)', 'Sein', '{{er}} ← sein-، و{{der Hund}} مذكر ← **Sein**.', 'er + der Hund'));
-q.push(fl('Das ist Lisa. ___ Mutter ist Lehrerin. (sie)', 'Ihre', '{{sie}} ← ihr-، و{{die Mutter}} مؤنثة ← **Ihre**.', 'sie + die Mutter'));
+q.push(fl('Das ist Lisa. Und das ist ___ Mutter. (sie)', 'ihre', '{{sie}} ← ihr-، و{{die Mutter}} مؤنثة ← **ihre** (بحرف صغير، حيت {{sie}} ماشي {{Sie}} الرسمية).', 'sie + die Mutter'));
 q.push(fl('Wir lieben ___ Haus. (wir)', 'unser', '{{wir}} ← unser-، و{{das Haus}} محايد ← **unser**.', 'wir + das Haus'));
 q.push(fl('Wir lieben ___ Familie. (wir)', 'unsere', '{{die Familie}} مؤنثة ← **unsere**.', 'wir + die Familie'));
 q.push(fl('Das sind ___ Freunde. (ihr)', 'eure', '{{ihr}} ← euer-، و{{die Freunde}} جمع ← **eure**.', 'ihr + die Freunde'));
 q.push(fl('Ist das ___ Auto, Frau Schmidt? (Sie)', 'Ihr', '{{Sie}} الرسمية ← **Ihr**، و{{das Auto}} محايد.', 'Sie + das Auto'));
 q.push(fl('Das Kind ist klein. ___ Name ist Lea. (es)', 'Sein', '{{es}} ← sein-، و{{der Name}} مذكر ← **Sein**.', 'es + der Name'));
 q.push(fl('Ich liebe ___ Eltern. (ich)', 'meine', '{{die Eltern}} جمع ← **meine**.', 'ich + die Eltern'));
-q.push(fl('Das sind Anna und Tom. ___ Kinder sind klein. (sie)', 'Ihre', 'sie (هوما) ← ihr-، و{{die Kinder}} جمع ← **Ihre**.', 'sie (Plural) + die Kinder'));
+q.push(fl('Das sind Anna und Tom. Hier sind ___ Kinder. (sie)', 'ihre', 'sie (هوما) ← ihr-، و{{die Kinder}} جمع ← **ihre** (بحرف صغير).', 'sie (Plural) + die Kinder'));
 q.push(fl('Kinder, ___ Lehrer ist nett. (ihr)', 'euer', '{{ihr}} ← euer-، و{{der Lehrer}} مذكر ← **euer**.', 'ihr + der Lehrer'));
 
 // ---- word order
@@ -74,7 +74,7 @@ q.push(od(['Unser', 'Haus', 'ist', 'groß.'], 'الترتيب: Unser Haus ist gr
 q.push(od(['Seine', 'Schwester', 'heißt', 'Anna.'], 'الترتيب: Seine Schwester heißt Anna.'));
 q.push(od(['Ist', 'das', 'Ihr', 'Auto?'], 'الترتيب: Ist das Ihr Auto?'));
 q.push(od(['Eure', 'Eltern', 'sind', 'nett.'], 'الترتيب: Eure Eltern sind nett.'));
-q.push(od(['Ihre', 'Katze', 'ist', 'klein.'], 'الترتيب: Ihre Katze ist klein.'));
+q.push(od(['Das', 'ist', 'ihre', 'Katze.'], 'الترتيب: Das ist ihre Katze.'));
 
 // ---- spot the correct sentence
 q.push(mc('أي جملة صحيحة؟', 'Das ist mein Bruder.', ['Das ist meine Bruder.', 'Das ist deine Bruder.', 'Das ist ihre Bruder.'], '{{der Bruder}} مذكر ← **mein** بلا e.'));
