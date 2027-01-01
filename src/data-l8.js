@@ -15,7 +15,7 @@ var eB = parse([
 ]);
 var eC = parse([
   'das Herz|القلب', 'das Stethoskop|le stéthoscope', 'mit dem Stethoskop abhören|فحص الرئة والقلب بالاستماع الطبي',
-  'den Bauch abtasten|palper l\'abdomen / palper le ventre', 'das Blut|الدم', 'das Blut abnehmen|prélèvement sanguin (أخذ عينة من الدم)',
+  'den Bauch abtasten|palper l\'abdomen / palper le ventre', 'das Blut|الدم', 'das Blut abnehmen|prélever le sang (أخذ عينة من الدم)',
   'das Röntgenbild|radio', 'ein Röntgenbild machen|يدير راديو : radio', 'der Ultraschall|l\'échographie', 'den Ultraschall machen|يدير الإيكوغرافي (l\'échographie)',
   'die Krankenversicherung|التأمين الصحي'
 ]);
@@ -42,7 +42,7 @@ var T2 = tbl([
 var T3 = tbl([
   ['<b>die Lunge</b> + <b>das Herz</b> <i>mit dem Stethoskop abhören</i>', 'فحص الرئة والقلب بالاستماع الطبي'],
   ['<b>den Bauch</b> abtasten', 'palper l\'abdomen / palper le ventre'],
-  ['<b>das Blut</b> abnehmen', 'prélèvement sanguin · أخذ عينة من الدم'],
+  ['<b>das Blut</b> abnehmen', 'prélever le sang · أخذ عينة من الدم'],
   ['ein <b>Röntgenbild</b> machen', 'يدير راديو : radio'],
   ['den <b>Ultraschall</b> machen', 'l\'échographie · يدير الإيكوغرافي'],
   ['<b>die Krankenversicherung</b>', 'التأمين الصحي']
@@ -67,7 +67,7 @@ var q = [
   mc('شنو معنى {{ein Röntgenbild machen}}؟', 'يدير راديو : radio', ['يدير الإيكوغرافي', 'يقيس الوزن', 'يلصق الجبس'], '{{das Röntgenbild}} = radio.'),
   mc('شنو معنى {{den Ultraschall machen}}؟', 'يدير الإيكوغرافي', ['يدير راديو', 'يأخذ عينة من الدم', 'يقيس النبض'], '{{der Ultraschall}} = l\'échographie.'),
   mc('شنو كنستعملو باش نسمعو الرئة والقلب؟', 'das Stethoskop', ['das Pflaster', 'die Salbe', 'der Hustensaft'], '{{mit dem Stethoskop abhören}} = l\'auscultation.'),
-  mc('شنو معنى {{den Bauch abtasten}}؟', 'palper l\'abdomen / palper le ventre', ['prélèvement sanguin', 'mesurer la taille', 'faire une radio'], '{{abtasten}} = palper.'),
+  mc('شنو معنى {{den Bauch abtasten}}؟', 'palper l\'abdomen / palper le ventre', ['prélever le sang', 'mesurer la taille', 'faire une radio'], '{{abtasten}} = palper.'),
   mc('شنو كتشري فالصيدلية للكحة (السعلة)؟', 'der Hustensaft', ['das Röntgenbild', 'der Blutdruck', 'die Größe'], '{{der Hustensaft}} = sirop ديال الكحة.'),
   mc('شنو كنلصقو على الجرح؟', 'das Pflaster', ['die Impfung', 'der Hustensaft', 'die Tablette'], '{{das Pflaster}} = sparadrap.'),
   mc('شنو الفرق بين {{die Tablette}} و {{die Salbe}}؟', '{{Tablette}} = كنينة · {{Salbe}} = pommade', ['{{Tablette}} = pommade · {{Salbe}} = كنينة', 'نفس المعنى', '{{Tablette}} = sirop · {{Salbe}} = التلقيح'], '{{die Tablette}} = comprimé، {{die Salbe}} = pommade.'),
@@ -86,7 +86,7 @@ var q = [
   tf('{{die Salbe}} = pommade.', true, '{{die Salbe}} = pommade.'),
   mt([['der Puls', 'النبض'], ['das Gewicht', 'الوزن'], ['die Größe', 'الطول'], ['die Temperatur', 'درجة الحرارة'], ['der Blutdruck', 'ضغط الدم']], 'كلها كنقيسوها بـ {{messen}}.'),
   mt([['die Tablette', 'comprimé'], ['die Salbe', 'pommade'], ['das Pflaster', 'sparadrap'], ['das Antibiotikum', 'l\'antibiotique'], ['die Impfung', 'التلقيح']], 'الصيدلية.'),
-  mt([['das Blut abnehmen', 'prélèvement sanguin'], ['den Bauch abtasten', 'palper l\'abdomen'], ['ein Röntgenbild machen', 'يدير راديو : radio'], ['den Ultraschall machen', 'يدير الإيكوغرافي']], 'طرق الفحص.'),
+  mt([['das Blut abnehmen', 'prélever le sang'], ['den Bauch abtasten', 'palper l\'abdomen'], ['ein Röntgenbild machen', 'يدير راديو : radio'], ['den Ultraschall machen', 'يدير الإيكوغرافي']], 'طرق الفحص.'),
   od(['Ich', 'messe', 'den', 'Puls.'], 'أنا كنقيس النبض.'),
   od(['Ich', 'messe', 'die', 'Temperatur.'], 'أنا كنقيس درجة الحرارة.'),
   od(['Ich', 'messe', 'den', 'Blutdruck', 'mit', 'einem', 'Blutdruckmessgerät.'], 'أنا كنقيس ضغط الدم بجهاز قياس الضغط.'),
