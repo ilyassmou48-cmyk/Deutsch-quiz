@@ -81,7 +81,8 @@
     function check() {
       if (S.done) return;
       if (!inp.value.trim()) { inp.focus(); return; }
-      var ok = q.a.some(function (x) { return norm(x) === norm(inp.value); });
+      var cn = function (t) { return t.replace(/[.,!?;:]/g, ' ').replace(/\s+/g, ' ').trim(); };
+      var ok = q.cs ? q.a.some(function (x) { return cn(x) === cn(inp.value); }) : q.a.some(function (x) { return norm(x) === norm(inp.value); });
       inp.disabled = true; $('#chk').disabled = true;
       each(box.querySelectorAll('.chr'), function (b) { b.disabled = true; });
       var bl = $('#blank'); bl.textContent = (ok || S.exam) ? inp.value.trim() : q.a[0]; if (!S.exam) bl.classList.add(ok ? 'ok' : 'no');
